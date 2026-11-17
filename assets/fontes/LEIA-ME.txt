@@ -1,0 +1,4 @@
+Fontes do site (as mesmas do jogo), todas sob a SIL Open Font License 1.1 (OFL-Nunito.txt traz o texto da licenca):
+- Nunito (Vernon Adams, Cyreal, Jacques Le Bailly) — texto
+- Lilita One (Juan Montoreano) — titulos
+- Press Start 2P (CodeMan38) — rotulos retro

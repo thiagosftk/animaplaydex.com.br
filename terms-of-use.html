@@ -3,234 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102218">
   <title>Terms of Use — Anima PlayDEX</title>
-  <style>
-    :root {
-      --bg: #08120c;
-      --panel: rgba(11, 18, 14, 0.82);
-      --border: rgba(126, 217, 145, 0.14);
-      --border-strong: rgba(126, 217, 145, 0.28);
-      --text: #f4f7f4;
-      --muted: #b3c4b8;
-      --soft: #7c9484;
-      --accent: #76e38f;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
-      --radius-xl: 30px;
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(118, 227, 143, 0.12), transparent 28%),
-        radial-gradient(circle at 85% 20%, rgba(255, 157, 91, 0.12), transparent 26%),
-        radial-gradient(circle at 50% 100%, rgba(255, 95, 87, 0.12), transparent 28%),
-        linear-gradient(180deg, #08120c 0%, #0c1710 50%, #09110d 100%);
-      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.18));
-      opacity: 0.22;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(8, 18, 12, 0.9), rgba(8, 18, 12, 0.64));
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .topbar-inner {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-      padding: 16px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(210, 60, 60, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
-      border: 1px solid rgba(255,255,255,0.1);
-      position: relative;
-      flex: 0 0 auto;
-    }
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .brand h1,
-    .brand p { margin: 0; }
-    .brand h1 {
-      font-size: 1rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-    .brand p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .nav a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 0.95rem;
-      transition: 180ms ease;
-    }
-    .nav a:hover {
-      border-color: var(--border);
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-    }
-    .hero {
-      padding: 56px 0 26px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(118, 227, 143, 0.08);
-      color: #d7ffe0;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(118, 227, 143, 0.95);
-    }
-    .hero h2 {
-      margin: 18px 0 14px;
-      font-size: clamp(2.2rem, 5vw, 4.4rem);
-      line-height: 0.96;
-      letter-spacing: -0.06em;
-    }
-    .hero p {
-      margin: 0;
-      max-width: 62ch;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 32px;
-      box-shadow: var(--shadow);
-    }
-    h1 { line-height: 1.2; margin-top: 0; }
-    h2 { margin-top: 32px; color: #ffffff; }
-    h3 { margin-top: 24px; color: #ffffff; }
-    p, li { color: var(--muted); }
-    strong { color: var(--text); }
-    a { color: #d7ffe0; }
-    a:hover { text-decoration: underline; }
-    ul { padding-left: 22px; }
-    .updated {
-      color: #d8d5ff;
-      font-weight: 600;
-    }
-    .footer {
-      margin: 24px 0 40px;
-      color: var(--soft);
-      font-size: 13px;
-      text-align: center;
-    }
-    .footer-inner {
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    @media (max-width: 720px) {
-      .topbar-inner { align-items: flex-start; }
-      .nav { justify-content: flex-start; }
-      .hero { padding-top: 36px; }
-      .card { padding: 24px; }
-    }
-  </style>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#120c2e">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="./termos-de-uso.html">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html" aria-label="Go to home page">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./AppLogo.png" alt="">
-        </span>
-        <span>
-          <h1>Anima PlayDEX</h1>
-          <p>scanner, Dex, virtual pet and arcade</p>
-        </span>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./en/index.html" aria-label="Anima PlayDEX — home">
+        <img src="./assets/logo.webp" width="42" height="42" alt="">
+        <strong>Anima PlayDEX</strong>
       </a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="./index.html">Home</a>
-        <a href="./suporte.html">Support</a>
-        <a href="./privacy-policy.html">Privacy Policy</a>
-        <a href="./termos-de-uso.html">Termos em Português</a>
+      <nav class="nav" id="nav" aria-label="Navigation">
+        <a href="./en/index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-of-use.html" aria-current="page">Terms</a>
       </nav>
+      <a class="lang" href="./termos-de-uso.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open the menu">☰</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">Official document</span>
-      <h2>Anima PlayDEX Terms of Use.</h2>
+    <section class="page-hero">
+      <span class="kicker">Official document</span>
+      <h1>Anima PlayDEX Terms of Use.</h1>
       <p>Clear rules on app usage, purchases, user content and responsibilities.</p>
     </section>
 
-    <section class="card">
+    <article class="card doc">
       <h1>Terms of Use — Anima PlayDEX</h1>
-      <p class="updated"><strong>Last updated:</strong> July 2026</p>
+      <p class="updated"><strong>Last updated:</strong> November 2026</p>
 
       <p>These Terms of Use ("Terms") govern the use of the <strong>Anima PlayDEX</strong> application, developed and maintained by <strong>AnimaLabs</strong>. By downloading, installing or using the app, you agree to these Terms. If you do not agree, do not use the app.</p>
 
       <h2>1. About the app</h2>
-      <p>Anima PlayDEX is an entertainment application that lets you scan and register Animas into a digital collection ("Dex"), take care of a virtual pet, play minigames (including online matches between users) and make optional in-app purchases.</p>
+      <p>Anima PlayDEX is an entertainment application that lets you scan and register Animas into a digital collection ("Dex"), take care of a virtual pet, play minigames and Big Games (including with other people on the same device, over the local network or over the internet) and make optional in-app purchases.</p>
 
       <h2>2. License</h2>
       <p>We grant you a personal, limited, non-exclusive, non-transferable and revocable license to use Anima PlayDEX on devices you own or control, solely for personal, non-commercial purposes, in accordance with these Terms and the rules of the corresponding app store (App Store or Google Play).</p>
@@ -255,12 +68,12 @@
         <li>Prices may vary by region and change at any time, without affecting purchases already made.</li>
       </ul>
 
-      <h2>6. Online minigames and conduct</h2>
-      <p>Some minigames allow online matches between users (by invitation). By participating, you agree to behave respectfully and not to use cheats, automation or any method to gain unfair advantage or harm other users' experience.</p>
-      <p>Online features depend on third-party services (such as Game Center and Google Play Games) and on connectivity — availability is not guaranteed.</p>
+      <h2>6. Games with other devices and conduct</h2>
+      <p>Some games allow matches between devices, over the local network or the internet, in rooms with a code and approval by their creator. By participating, you agree to behave respectfully, not to use offensive names or images on the Animas you play with, and not to use cheats, automation or any method to gain unfair advantage or harm other users' experience. Anonymous game identities may be blocked in case of abuse.</p>
+      <p>Games between devices are in Beta and depend on connectivity and on the AnimaLabs server — availability is not guaranteed.</p>
 
       <h2>7. Ads and third-party services</h2>
-      <p>The app displays ads through Google AdMob and integrates third-party services (such as Game Center, Google Play Games and cloud services for optional backups). Use of those services is subject to their providers' terms and privacy policies.</p>
+      <p>The app displays ads through Google AdMob and integrates third-party services (such as Game Center and Google Play Games for leaderboards, and cloud services for optional backups). Use of those services is subject to their providers' terms and privacy policies.</p>
       <p>For details on data and advertising, see our <a href="./privacy-policy.html">Privacy Policy</a>.</p>
 
       <h2>8. Backups and data loss</h2>
@@ -283,12 +96,26 @@
       <h2>13. Contact</h2>
       <p>If you have questions about these Terms of Use, contact us:</p>
       <p><strong>AnimaLabs</strong><br>
-      <strong>Email:</strong> <a href="mailto:tklabs.enterprise@gmail.com">tklabs.enterprise@gmail.com</a></p>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-inner">© 2026 AnimaLabs — Anima PlayDEX</div>
-    </footer>
+      <strong>Email:</strong> <a href="mailto:developer@animaplaydex.com.br">developer@animaplaydex.com.br</a></p>
+    
+    
+    </article>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong style="color: var(--text); font-family: var(--display); font-weight: 400; font-size: 1.2rem;">Anima PlayDEX</strong>
+        <div>© 2026 AnimaLabs. All rights reserved.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-use.html">Terms of Use</a>
+        <a href="termos-de-uso.html">Português</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./assets/site.js" defer></script>
 </body>
 </html>

@@ -3,951 +3,590 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Anima PlayDEX: scanner com IA, Dex universal, AnimaPet e arcade com mais de 50 minigames — no iPhone, Android, Apple Watch e Wear OS.">
-  <meta name="theme-color" content="#102218">
-  <title>Anima PlayDEX — Scanner, Dex, AnimaPet e Arcade</title>
-  <style>
-    :root {
-      --bg: #08120c;
-      --bg-2: #0f1d14;
-      --panel: rgba(11, 18, 14, 0.82);
-      --panel-2: rgba(18, 28, 22, 0.92);
-      --border: rgba(126, 217, 145, 0.14);
-      --border-strong: rgba(126, 217, 145, 0.28);
-      --text: #f4f7f4;
-      --muted: #b3c4b8;
-      --soft: #7c9484;
-      --accent: #76e38f;
-      --accent-2: #ff9d5b;
-      --accent-3: #ff5f57;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(118, 227, 143, 0.12), transparent 28%),
-        radial-gradient(circle at 85% 20%, rgba(255, 157, 91, 0.12), transparent 26%),
-        radial-gradient(circle at 50% 100%, rgba(255, 95, 87, 0.12), transparent 28%),
-        linear-gradient(180deg, #08120c 0%, #0c1710 50%, #09110d 100%);
-      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.18));
-      opacity: 0.22;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .wrap {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(8, 18, 12, 0.9), rgba(8, 18, 12, 0.64));
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .topbar-inner {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-      padding: 14px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 35% 35%, rgba(255,255,255,0.35), transparent 30%),
-        linear-gradient(145deg, #d84844, #b21d23);
-      box-shadow: 0 10px 30px rgba(210, 60, 60, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
-      border: 1px solid rgba(255,255,255,0.1);
-      position: relative;
-      flex: 0 0 auto;
-    }
-
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand h1,
-    .brand p {
-      margin: 0;
-    }
-
-    .brand h1 {
-      font-size: 1rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .brand p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .nav a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 0.95rem;
-      transition: 180ms ease;
-    }
-
-    .nav a:hover {
-      border-color: var(--border);
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-    }
-
-    .hero {
-      padding: 64px 0 30px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(118, 227, 143, 0.08);
-      color: #d7ffe0;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(118, 227, 143, 0.95);
-    }
-
-    .hero h2 {
-      margin: 18px 0 14px;
-      font-size: clamp(2.4rem, 6vw, 5.4rem);
-      line-height: 0.96;
-      letter-spacing: -0.06em;
-      text-wrap: balance;
-    }
-
-    .hero h2 span {
-      color: var(--accent);
-      text-shadow: 0 0 24px rgba(118, 227, 143, 0.16);
-    }
-
-    .hero-copy {
-      max-width: 62ch;
-      font-size: clamp(1rem, 2.4vw, 1.08rem);
-      color: var(--muted);
-      margin: 0 0 24px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-      box-shadow: 0 12px 26px rgba(0,0,0,.16);
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, #e1ffe7, #8ff0a6);
-      color: #07110b;
-    }
-
-    .btn.secondary {
-      background: rgba(255,255,255,0.05);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn.ghost {
-      background: transparent;
-      border-color: rgba(255,255,255,0.08);
-      color: var(--muted);
-      box-shadow: none;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .pill strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .section {
-      padding: 24px 0 10px;
-    }
-
-    .section-head {
-      margin-bottom: 18px;
-    }
-
-    .section-head h3 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      letter-spacing: -0.04em;
-    }
-
-    .section-head p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      max-width: 70ch;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .feature {
-      padding: 20px;
-      border-radius: var(--radius-lg);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 46px rgba(0,0,0,.16);
-      min-height: 190px;
-    }
-
-    .feature .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #dff9e7;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 12px;
-    }
-
-    .feature .kicker::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 14px rgba(255, 157, 91, 0.45);
-    }
-
-    .feature h4 {
-      margin: 0 0 10px;
-      font-size: 1.18rem;
-    }
-
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .feature ul {
-      margin: 12px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      color: var(--muted);
-    }
-
-    .feature li::before {
-      content: "•";
-      color: var(--accent);
-      margin-right: 10px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .stat {
-      padding: 18px 20px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.65rem;
-      line-height: 1;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .platforms {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .platform {
-      padding: 20px;
-      border-radius: var(--radius-lg);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .platform .icon {
-      font-size: 2rem;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .platform h4 {
-      margin: 0 0 8px;
-      font-size: 1.06rem;
-    }
-
-    .platform p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .shot {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 18px 50px rgba(0,0,0,.22);
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
-
-    .shot figure {
-      margin: 0;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .shot img {
-      width: 100%;
-      aspect-ratio: 1320 / 2868;
-      object-fit: contain;
-      background: #030504;
-    }
-
-    /* Vídeo: fachada clicável (pôster local + botão) que só troca pelo iframe
-       do YouTube depois do clique. Enquanto ninguém clica, a página não faz
-       NENHUMA requisição a domínio do Google — sem cookie de terceiro e sem
-       ~1 MB de player carregado à toa em quem só passou pela home. */
-    .video-shell {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: #030504;
-      box-shadow: 0 18px 50px rgba(0,0,0,.22);
-      aspect-ratio: 16 / 9;
-    }
-
-    .video-shell iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .video-facade {
-      position: absolute;
-      inset: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      display: block;
-      width: 100%;
-      color: inherit;
-      font: inherit;
-    }
-
-    .video-facade img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 420ms ease, filter 420ms ease;
-    }
-
-    .video-facade::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 52%, rgba(0,0,0,0.10), transparent 42%),
-        linear-gradient(180deg, rgba(3,5,4,0.10), rgba(3,5,4,0.55));
-    }
-
-    .video-play {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: clamp(64px, 9vw, 88px);
-      height: clamp(64px, 9vw, 88px);
-      border-radius: 50%;
-      background: linear-gradient(135deg, #e1ffe7, #8ff0a6);
-      box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 10px rgba(118, 227, 143, 0.12);
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-
-    .video-play svg {
-      width: 38%;
-      height: 38%;
-      margin-left: 8%;
-      fill: #07110b;
-    }
-
-    .video-facade:hover img,
-    .video-facade:focus-visible img {
-      transform: scale(1.03);
-      filter: saturate(1.06);
-    }
-
-    .video-facade:hover .video-play,
-    .video-facade:focus-visible .video-play {
-      transform: translate(-50%, -50%) scale(1.06);
-      box-shadow: 0 22px 52px rgba(0,0,0,.5), 0 0 0 14px rgba(118, 227, 143, 0.18);
-    }
-
-    .video-facade:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .video-caption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 16px;
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .video-caption a {
-      color: #d7ffe0;
-      border-bottom: 1px solid rgba(118, 227, 143, 0.35);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .video-facade img,
-      .video-play {
-        transition: none;
-      }
-
-      .video-facade:hover img,
-      .video-facade:focus-visible img {
-        transform: none;
-      }
-    }
-
-    .store-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .store-badges img {
-      height: 52px;
-      width: auto;
-      display: block;
-    }
-
-    .store-badges a {
-      display: inline-flex;
-      transition: transform 180ms ease;
-    }
-
-    .store-badges a:hover {
-      transform: translateY(-1px);
-    }
-
-    .footer {
-      padding: 38px 0 48px;
-      color: var(--soft);
-      font-size: 0.94rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      align-items: center;
-      flex-wrap: wrap;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 720px) {
-      .hero {
-        padding-top: 36px;
-      }
-
-      .nav {
-        justify-content: flex-start;
-        width: 100%;
-      }
-
-      .nav a {
-        padding: 8px 12px;
-        font-size: 0.9rem;
-      }
-
-      .actions .btn {
-        flex: 1 1 100%;
-      }
-
-      .gallery {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .brand p {
-        display: none;
-      }
-    }
-  </style>
+  <title>Anima PlayDEX — Crie seus Animas e jogue com eles</title>
+  <meta name="description" content="Escaneie, crie no Laboratório ou desenhe seus Animas e jogue com eles em 60 minigames e 9 Big Games — sozinho, com até 4 pessoas no mesmo aparelho ou com amigos pela rede. iPhone, iPad, Android, Android TV, Apple Watch e Wear OS.">
+  <meta name="theme-color" content="#120c2e">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="alternate" hreflang="pt-BR" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./en/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anima PlayDEX — Crie seus Animas e jogue com eles">
+  <meta property="og:description" content="60 minigames, 9 Big Games, Laboratório de personagens e multiplayer no mesmo aparelho ou pela rede.">
+  <meta property="og:image" content="./assets/sala-big-games.webp">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#inicio" aria-label="Ir para o início">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./AppLogo.png" alt="">
-        </span>
-        <span>
-          <h1>Anima PlayDEX</h1>
-          <p>Scanner, Dex, AnimaPet e Arcade</p>
-        </span>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Anima PlayDEX — início">
+        <img src="./assets/logo.webp" width="42" height="42" alt="">
+        <strong>Anima PlayDEX</strong>
       </a>
-
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#video">Vídeo</a>
-        <a href="#recursos">Recursos</a>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#big-games">Big Games</a>
+        <a href="#minigames">Minigames</a>
+        <a href="#criar">Criar</a>
+        <a href="#juntos">Jogar junto</a>
         <a href="#plataformas">Plataformas</a>
-        <a href="#galeria">Screenshots</a>
+        <a href="#perguntas">Perguntas</a>
         <a href="suporte.html">Suporte</a>
-        <a href="politica-privacidade.html">Privacidade</a>
       </nav>
+      <a class="lang" href="./en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir o menu">☰</button>
     </div>
   </header>
 
   <main id="inicio">
+    <!-- ═════════ herói ═════════ -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">iPhone · Android · Apple Watch · Wear OS</span>
-          <h2>Anima PlayDEX transforma capturas em <span>Dex Jogáveis</span>.</h2>
-          <p class="hero-copy">
-            Escaneie com a câmera, registre na Dex, cuide do seu AnimaPet e jogue um arcade retro
-            com mais de 50 minigames — incluindo partidas online 1v1. Tudo num único sistema com
-            visual de console, do telefone ao relógio.
+          <span class="kicker">Descubra · Colecione · Jogue</span>
+          <h1>Seus personagens. <span class="hl">Seus jogos.</span></h1>
+          <p class="lead">
+            Escaneie o mundo real, monte no Laboratório ou desenhe seus Animas — e leve cada um para
+            60 minigames e 9 Big Games. Jogue sozinho, com até 4 pessoas no mesmo aparelho ou com
+            amigos pela rede local e pela internet.
           </p>
-
-          <div class="actions">
-            <a class="btn primary" href="#galeria">Ver screenshots</a>
-            <a class="btn secondary" href="#recursos">Explorar recursos</a>
-            <a class="btn ghost" href="suporte.html">Falar com suporte</a>
-          </div>
-
           <div class="store-badges" aria-label="Baixe o app">
-            <a href="https://play.google.com/store/apps/details?id=com.animalabs.animaplaydex" target="_blank" rel="noopener">
-              <img src="./android-download.png" alt="Disponível no Google Play">
-            </a>
             <a href="https://apps.apple.com/br/app/anima-playdex/id6771863972" target="_blank" rel="noopener">
-              <img src="./ios-download.png" alt="Baixar na App Store">
+              <img src="./ios-download.png" width="156" height="52" alt="Baixar na App Store">
             </a>
+            <a href="https://play.google.com/store/apps/details?id=com.animalabs.animaplaydex" target="_blank" rel="noopener">
+              <img src="./android-download.png" width="175" height="52" alt="Disponível no Google Play">
+            </a>
+            <span class="soon"><b>Em breve na Steam</b> · Mac, Windows e Linux</span>
           </div>
-
-          <div class="meta-row" aria-label="Destaques do produto">
-            <span class="pill"><strong>Dex universal</strong> animas, objetos e mais</span>
-            <span class="pill"><strong>50+ minigames</strong> arcade integrado</span>
-            <span class="pill"><strong>Online 1v1</strong> multiplayer via Game Center</span>
-            <span class="pill"><strong>4 plataformas</strong> telefone e relógio</span>
-            <span class="pill"><strong>.adex</strong> importação e exportação</span>
+          <div class="hero-numbers" aria-label="O jogo em números">
+            <div class="num"><strong>60</strong><span>minigames</span></div>
+            <div class="num"><strong>9</strong><span>Big Games</span></div>
+            <div class="num"><strong>18</strong><span>jogos em rede</span></div>
+            <div class="num"><strong>15</strong><span>idiomas</span></div>
           </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="glow"></div>
+          <img class="box b1" src="./assets/biggames/smashmechas-capa.webp" width="640" height="917" alt="">
+          <img class="box b2" src="./assets/biggames/boardverse-capa.webp" width="640" height="917" alt="">
+          <img class="box b3" src="./assets/biggames/turboracers-capa.webp" width="640" height="917" alt="">
         </div>
       </div>
     </section>
 
+    <!-- ═════════ como funciona ═════════ -->
+    <section class="section" id="como">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Como funciona</span>
+          <h2>Do mundo real para dentro do jogo, em três passos.</h2>
+        </div>
+        <div class="steps">
+          <article class="card step">
+            <h3>Capture ou crie</h3>
+            <p>Fotografe um pet, um brinquedo ou um desenho, monte um personagem no Laboratório ou desenhe do zero.</p>
+          </article>
+          <article class="card step">
+            <h3>Registre na Dex</h3>
+            <p>Cada Anima ganha ficha, raridade e recorte. A sua Dex guarda tudo e exporta em <b>.adex</b> para levar a outro aparelho.</p>
+          </article>
+          <article class="card step">
+            <h3>Jogue com ele</h3>
+            <p>O seu Anima é o personagem dos minigames e dos Big Games — e quem tem boneco 3D entra nos jogos 3D com ele.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ video ═════════ -->
     <section class="section" id="video">
       <div class="wrap">
         <div class="section-head">
-          <h3>Veja o Anima PlayDEX em ação.</h3>
-          <p>Trailer de gameplay: scanner, Dex, AnimaPet e o arcade rodando no aparelho.</p>
+          <span class="kicker">Trailer</span>
+          <h2>Veja o Anima PlayDEX em ação.</h2>
         </div>
-
         <div class="video-shell" id="videoShell">
-          <button class="video-facade" type="button" id="videoPlay"
-                  data-video-id="DpSydxOJQ5Q"
-                  data-video-title="Anima PlayDEX Gameplay Trailer"
-                  aria-label="Reproduzir o vídeo: Anima PlayDEX Gameplay Trailer">
-            <img src="./video-poster.jpg" width="1280" height="720" loading="lazy" decoding="async"
-                 alt="Anima PlayDEX rodando o minigame Music Hero em um celular sobre uma mesa de brinquedos">
-            <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-            </span>
+          <button class="video-facade" type="button" id="videoPlay" data-video-id="DpSydxOJQ5Q" data-video-title="Anima PlayDEX Gameplay Trailer" aria-label="Reproduzir o trailer do Anima PlayDEX">
+            <img src="./video-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
           </button>
         </div>
-
         <p class="video-caption">
-          <span>Anima PlayDEX Gameplay Trailer</span>
+          <span>O vídeo só carrega o YouTube quando você aperta o play.</span>
           <a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">Canal Anima Labs Games</a>
           <a href="https://www.youtube.com/watch?v=DpSydxOJQ5Q" target="_blank" rel="noopener">Assistir no YouTube</a>
         </p>
       </div>
     </section>
 
-    <section class="section" id="recursos">
+    <!-- ═════════ big games ═════════ -->
+    <section class="section" id="big-games">
       <div class="wrap">
         <div class="section-head">
-          <h3>Recursos principais</h3>
+          <span class="kicker">Big Games</span>
+          <h2>Nove jogos completos dentro do app.</h2>
+          <p>Corrida, luta, esportes, tiro de brinquedo, aventura, festa de tabuleiro, defesa de torres e plataforma — cada um com campanha, modos e os seus Animas no elenco. Escolha um cartucho:</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature">
-            <span class="kicker">Captura</span>
-            <h4>Scanner com IA e edição de recorte completa</h4>
-            <p>Da câmera à ficha pronta, com ferramentas de recorte profissionais dentro do app.</p>
-            <ul>
-              <li>Registro com identificação e atributos</li>
-              <li>Recorte manual, borracha, pré-corte e efeitos</li>
-              <li>Importação por imagem e clipboard</li>
-            </ul>
-          </article>
-
-          <article class="feature">
-            <span class="kicker">Dex</span>
-            <h4>Organização clara, busca, favoritos e exportação</h4>
-            <p>A Dex é o núcleo do app, com navegação simples e recursos para guardar tudo com segurança.</p>
-            <ul>
-              <li>Busca, filtros por identidade e favoritos</li>
-              <li>Exportação e importação .adex</li>
-              <li>Seleção em lote: favoritar, apagar, exportar</li>
-            </ul>
-          </article>
-
-          <article class="feature">
-            <span class="kicker">AnimaPet</span>
-            <h4>Um hardware virtual com personalidade</h4>
-            <p>O console do AnimaPet reúne status, acessórios e shell visual com presença premium.</p>
-            <ul>
-              <li>Fome, felicidade, saúde, limpeza e energia</li>
-              <li>Acessórios, quartos e boot animations</li>
-              <li>Aparência clara, noturna ou automática</li>
-            </ul>
-          </article>
-
-          <article class="feature">
-            <span class="kicker">Arcade</span>
-            <h4>Mais de 40 minigames com linguagem unificada</h4>
-            <p>Plataforma, corrida, tabuleiro, cartas, puzzle, ritmo, RPG e esporte — todos com seus animas.</p>
-            <ul>
-              <li>Recordes, leaderboard e tutorial por jogo</li>
-              <li>Music Hero com bandas personalizáveis</li>
-              <li>Suporte a controles Bluetooth em jogos compatíveis</li>
-            </ul>
-          </article>
-
-          <article class="feature">
-            <span class="kicker">Online</span>
-            <h4>Multiplayer 1v1 via Game Center</h4>
-            <p>Convide um amigo e joguem em tempo real ou por turnos, cada um vendo o próprio lado do tabuleiro.</p>
-            <ul>
-              <li>Super Soccer, Damas, Dominó e Dunou</li>
-              <li>Anima Connect, Anima OH!, Memory e Spot It</li>
-              <li>Pause sincronizado e reconexão amigável</li>
-            </ul>
-          </article>
-
-          <article class="feature">
-            <span class="kicker">Extras</span>
-            <h4>Playground vivo além dos jogos</h4>
-            <p>O universo dos animas se estende em experiências dedicadas dentro do mesmo console.</p>
-            <ul>
-              <li>Teatro dos Heróis com cenas animadas</li>
-              <li>Tocador de músicas com vinil retro</li>
-              <li>Praça dos animas e captura em AR</li>
-            </ul>
-          </article>
+        <div class="room">
+          <img src="./assets/sala-big-games.webp" width="1672" height="944" loading="lazy" decoding="async" alt="A sala dos Big Games: uma estante, um console e uma TV de tubo">
+          <div aria-hidden="true">
+          <div class="na-estante" style="left:6.6%;top:26.2%"><img src="./assets/biggames/turboracers-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:15.7%;top:26.2%"><img src="./assets/biggames/smashmechas-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:24.8%;top:26.2%"><img src="./assets/biggames/sportsrage-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:33.9%;top:26.2%"><img src="./assets/biggames/bubbleblaster-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:6.6%;top:50.0%"><img src="./assets/biggames/pixelquest-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:15.7%;top:50.0%"><img src="./assets/biggames/boardverse-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:24.8%;top:50.0%"><img src="./assets/biggames/fort-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="na-estante" style="left:33.9%;top:50.0%"><img src="./assets/biggames/glimmer-capa.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="tv"><img id="tvImg" src="./assets/biggames/turboracers-tv.webp" alt="Turbo Racers" width="1200" height="900"><div class="tv-label" id="tvLabel" aria-hidden="true">TURBO RACERS</div></div>
         </div>
 
-        <div class="stats" aria-label="Resumo do produto">
-          <div class="stat">
-            <strong>40+</strong>
-            <span>minigames no arcade, todos estrelados pelos seus animas</span>
+        <div class="shelf" role="group" aria-label="Escolha um Big Game">
+          <button class="cart" type="button" data-game="gd-turbo" data-name="TURBO RACERS" data-tv="./assets/biggames/turboracers-tv.webp" data-alt="Turbo Racers"><img src="./assets/biggames/turboracers-capa.webp" loading="lazy" alt="Turbo Racers"></button>
+          <button class="cart" type="button" data-game="gd-smash" data-name="SMASH MECHAS" data-tv="./assets/biggames/smashmechas-tv.webp" data-alt="Smash Mechas"><img src="./assets/biggames/smashmechas-capa.webp" loading="lazy" alt="Smash Mechas"></button>
+          <button class="cart" type="button" data-game="gd-sports" data-name="SPORTS RAGE" data-tv="./assets/biggames/sportsrage-tv.webp" data-alt="Sports Rage"><img src="./assets/biggames/sportsrage-capa.webp" loading="lazy" alt="Sports Rage"></button>
+          <button class="cart" type="button" data-game="gd-bubble" data-name="BUBBLE BLASTER" data-tv="./assets/biggames/bubbleblaster-tv.webp" data-alt="Bubble Blaster"><img src="./assets/biggames/bubbleblaster-capa.webp" loading="lazy" alt="Bubble Blaster"></button>
+          <button class="cart" type="button" data-game="gd-pixel" data-name="PIXEL QUEST" data-tv="./assets/biggames/pixelquest-tv.webp" data-alt="Pixel Quest"><img src="./assets/biggames/pixelquest-capa.webp" loading="lazy" alt="Pixel Quest"></button>
+          <button class="cart" type="button" data-game="gd-board" data-name="BOARD VERSE" data-tv="./assets/biggames/boardverse-tv.webp" data-alt="Board Verse"><img src="./assets/biggames/boardverse-capa.webp" loading="lazy" alt="Board Verse"></button>
+          <button class="cart" type="button" data-game="gd-fort" data-name="FORT FRENZY" data-tv="./assets/biggames/fort-tv.webp" data-alt="Fort Frenzy"><img src="./assets/biggames/fort-capa.webp" loading="lazy" alt="Fort Frenzy"></button>
+          <button class="cart" type="button" data-game="gd-glimmer" data-name="GLIMMER" data-tv="./assets/biggames/glimmer-tv.webp" data-alt="Glimmer"><img src="./assets/biggames/glimmer-capa.webp" loading="lazy" alt="Glimmer"></button>
+          <button class="cart" type="button" data-game="gd-scifi" data-name="SCIFI ADVENTURES" data-tv="./assets/biggames/scifi-tv.webp" data-alt="Scifi Adventures"><img src="./assets/biggames/scifi-capa.webp" loading="lazy" alt="Scifi Adventures"></button>
+        </div>
+
+        <div class="card game-detail" id="gameDetail" tabindex="-1" aria-live="polite"></div>
+
+        <!-- o conteudo de cada cartucho (o script copia para o painel) -->
+        <div class="game-data" id="gd-turbo">
+          <div>
+            <h3>Turbo Racers</h3>
+            <div class="genre">Corrida</div>
+            <p>Os seus Animas ao volante em pistas pelo mundo, com itens, drift e turbo.</p>
+            <ul>
+              <li>Grand Prix: 5 copas de 4 pistas, em 100, 200 e 300cc</li>
+              <li>Corrida livre em 20 pistas, Crazy Races vista de cima e Autorama no trilho</li>
+              <li>Batalha em 6 arenas e futebol de carros em 6 estádios</li>
+            </ul>
           </div>
-          <div class="stat">
-            <strong>8</strong>
-            <span>jogos com multiplayer online 1v1 via Game Center</span>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span><span class="tag pink">tela dividida</span><span class="tag green">até 4 aparelhos</span><span class="tag beta">BETA</span></div>
+        </div>
+        <div class="game-data" id="gd-smash">
+          <div>
+            <h3>Smash Mechas</h3>
+            <div class="genre">Luta</div>
+            <p>Seis mechas chibi pilotados pelos seus Animas, em três jeitos de brigar.</p>
+            <ul>
+              <li>Lutadores: um contra um em 8 arenas</li>
+              <li>Batalha com 4 mechas, cada um por si ou em dupla</li>
+              <li>Lutas Urbanas: atravesse 8 bairros da cidade até os chefes em dupla</li>
+            </ul>
           </div>
-          <div class="stat">
-            <strong>4</strong>
-            <span>plataformas: iPhone, Android, Apple Watch e Wear OS</span>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span><span class="tag green">até 4 aparelhos</span><span class="tag beta">BETA</span></div>
+        </div>
+        <div class="game-data" id="gd-sports">
+          <div>
+            <h3>Sports Rage</h3>
+            <div class="genre">Esportes 2 contra 2</div>
+            <p>Sete esportes com golpes especiais, eventos de caos e a barra de Rage.</p>
+            <ul>
+              <li>Futebol, queimada, basquete, vôlei, tênis, ping pong e hóquei</li>
+              <li>Partida rápida, Copa do Caos e treino 3D</li>
+              <li>Regras Clássico, Rage e Mayhem em 4 arenas</li>
+            </ul>
           </div>
-          <div class="stat">
-            <strong>.adex</strong>
-            <span>formato nativo para exportar e importar a Dex</span>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span><span class="tag pink">tela dividida</span><span class="tag green">2 a 4 aparelhos</span><span class="tag beta">BETA</span></div>
+        </div>
+        <div class="game-data" id="gd-bubble">
+          <div>
+            <h3>Bubble Blaster</h3>
+            <div class="genre">Tiro de brinquedo em primeira pessoa</div>
+            <p>Pistolas de água, bolhas e limonada em quatro mapas de brinquedo. Ninguém se machuca: quem leva esguicho estoura a bolha.</p>
+            <ul>
+              <li>Battle Royale, Pegue a Bandeira, Competição e Prática</li>
+              <li>Quintal Splash, Feira Fizz, Parque Bolha e Estação Gelada</li>
+              <li>De dia, de noite ou com o ciclo do dia</li>
+            </ul>
           </div>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span><span class="tag pink">tela dividida</span><span class="tag green">até 4 aparelhos</span><span class="tag beta">BETA</span></div>
+        </div>
+        <div class="game-data" id="gd-pixel">
+          <div>
+            <h3>Pixel Quest</h3>
+            <div class="genre">Aventura em pixel art</div>
+            <p>Explore cinco mundos vistos de cima, resolva os enigmas de cada setor e enfrente os guardiões.</p>
+            <ul>
+              <li>5 mundos e 26 fases, com três estrelas em cada uma</li>
+              <li>Chefes guardiões e uma enciclopédia de criaturas</li>
+              <li>Cooperação de até 4 pessoas na mesma tela</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span><span class="tag green">2 a 4 aparelhos</span><span class="tag beta">BETA</span></div>
+        </div>
+        <div class="game-data" id="gd-board">
+          <div>
+            <h3>Board Verse</h3>
+            <div class="genre">Festa de tabuleiro</div>
+            <p>Dado, casas, surpresas e um minigame a cada rodada, com quatro Animas na disputa.</p>
+            <ul>
+              <li>6 tabuleiros: Ilha Tropical, Ilha do Amor, Atlântida, Areia dos Lençóis, Kartódromo e Espaço Sideral</li>
+              <li>Modo Minigames para jogar só as provas</li>
+              <li>Partidas de 3, 5 rodadas ou longas</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span></div>
+        </div>
+        <div class="game-data" id="gd-fort">
+          <div>
+            <h3>Fort Frenzy</h3>
+            <div class="genre">Defesa de torres</div>
+            <p>Segure a horda de zumbis no bairro com torres, melhorias e muita estratégia.</p>
+            <ul>
+              <li>37 fases em 5 bairros, com desafios Heroico e De Ferro</li>
+              <li>4 torres, 14 zumbis e a Bigorna com 25 melhorias</li>
+              <li>Modo Infinito e enciclopédia</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">1 jogador</span></div>
+        </div>
+        <div class="game-data" id="gd-glimmer">
+          <div>
+            <h3>Glimmer</h3>
+            <div class="genre">Plataforma de luz e sombras</div>
+            <p>Leve a luz pelas áreas escuras de um conto, fase a fase.</p>
+            <ul>
+              <li>7 áreas e 42 fases, com medalhas de tempo</li>
+              <li>Páginas do conto para colecionar</li>
+              <li>Torre Infinita para quem quer subir mais</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">1 jogador</span></div>
+        </div>
+        <div class="game-data" id="gd-scifi">
+          <div>
+            <h3>Scifi Adventures</h3>
+            <div class="genre">Plataforma no espaço</div>
+            <p>Viaje por quatro regiões do espaço e ganhe poderes novos a cada chefe vencido.</p>
+            <ul>
+              <li>4 regiões e 25 fases, com o Desafio dos Chefes e uma fase secreta</li>
+              <li>Pulo duplo, tiro carregado e escudo</li>
+            </ul>
+          </div>
+          <div class="tags"><span class="tag">1 jogador</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="plataformas">
+    <!-- ═════════ minigames ═════════ -->
+    <section class="section" id="minigames">
       <div class="wrap">
         <div class="section-head">
-          <h3>Um sistema, quatro telas</h3>
-          <p>O mesmo universo Anima PlayDEX acompanha você do bolso ao pulso.</p>
+          <span class="kicker">Minigames</span>
+          <h2>60 minigames, todos estrelados pelos seus Animas.</h2>
+          <p>Plataforma, corrida, esportes em 3D, cartas, tabuleiro, puzzle, ritmo, RPG e pinball — com recordes, placar online e tutorial em cada jogo.</p>
         </div>
+        <div class="mini-grid">
+          <article class="card mini-card"><div class="big">14</div><h3>em 3D</h3><p>Futebol de botão, tênis, basquete, vôlei, pinball, corridas sem fim e mais — e quem tem boneco 3D joga com ele.</p></article>
+          <article class="card mini-card"><div class="big">31</div><h3>no mesmo aparelho</h3><p>De 2 a 4 pessoas, cada uma com o seu controle. As vagas que sobram ficam com a CPU.</p></article>
+          <article class="card mini-card"><div class="big">13</div><h3>entre aparelhos</h3><p>Damas, Dominó, Poker, Ludo, Super Tennis, Vôlei, Boom Balloon e outros pela rede local ou pela internet <span class="tag beta">BETA</span></p></article>
+        </div>
+<!--MINI3D-INICIO-->
+        <div class="gallery mini3d">
+          <figure><img src="./assets/galeria/minigame-anima-rush.webp" width="960" height="540" loading="lazy" decoding="async" alt="Anima Rush"><figcaption>Anima Rush</figcaption></figure>
+          <figure><img src="./assets/galeria/minigame-temple-dash.webp" width="960" height="540" loading="lazy" decoding="async" alt="Temple Dash"><figcaption>Temple Dash</figcaption></figure>
+          <figure><img src="./assets/galeria/minigame-army-clash.webp" width="960" height="540" loading="lazy" decoding="async" alt="Army Clash"><figcaption>Army Clash</figcaption></figure>
+          <figure><img src="./assets/galeria/minigame-super-tennis.webp" width="960" height="540" loading="lazy" decoding="async" alt="Super Tennis"><figcaption>Super Tennis</figcaption></figure>
+          <figure><img src="./assets/galeria/minigame-basketball.webp" width="960" height="540" loading="lazy" decoding="async" alt="Basketball"><figcaption>Basketball</figcaption></figure>
+          <figure><img src="./assets/galeria/minigame-volleyball.webp" width="960" height="540" loading="lazy" decoding="async" alt="Volleyball"><figcaption>Volleyball</figcaption></figure>
+        </div>
+<!--MINI3D-FIM-->
+        <div class="legend" aria-hidden="true"><span class="l-3d">3D</span><span class="l-multi">várias pessoas no mesmo aparelho</span><span class="l-net">joga entre aparelhos</span></div>
+        <ul class="chips" aria-label="Os 60 minigames">
+            <li class="chip" title="várias pessoas no mesmo aparelho">Flappy Anima<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Runner Jump<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Bounce Once<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="3D">Blitz AR<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
+            <li class="chip">Space Gun</li>
+            <li class="chip" title="joga entre aparelhos, 3D">Super Soccer<i class="m net" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, 3D)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho, 3D">Super Tennis<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Bash Ball<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Anima Survivors<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Anima Connect<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Find Animas</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Spot It<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Puzzle<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Solitaire</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Memory Game<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Amazing Maze<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="joga entre aparelhos">Checkers<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="joga entre aparelhos">Dominoes<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="joga entre aparelhos">Dunou<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho">Boom Balloon<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Anima Whack</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Slingshot<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Simon Says</li>
+            <li class="chip" title="joga entre aparelhos">Ani-Ma-Oh!<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Music Hero<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Pocket Battles</li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho">Ludo<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Animahjong<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Guess Who</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Animatch 03<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="joga entre aparelhos">Cupie<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="joga entre aparelhos">Medalion<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip">Anima Legends</li>
+            <li class="chip">Sudoku</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Falling Blocks<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Bubble Shoot!<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="joga entre aparelhos">Poker<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">2048<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Wordz</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Jump &amp; Rescue<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Buddy World<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Dungeons &amp; Animas<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip">Gomoku</li>
+            <li class="chip">Crosswordz</li>
+            <li class="chip">Gammon</li>
+            <li class="chip">Shogi</li>
+            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Pinball<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="joga entre aparelhos">Arena Artillery<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
+            <li class="chip" title="3D">Shooter Pop<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Sokoban<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Football<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Basketball<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="joga entre aparelhos, 3D">Volleyball<i class="m net" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, 3D)</span></li>
+            <li class="chip" title="3D">Handegg<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Shooting Gallery<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho">Munchy<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Anima Rush<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Temple Dash<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="3D">Dashlings<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
+            <li class="chip" title="3D">Army Clash<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="platforms">
-          <article class="platform">
-            <span class="icon" aria-hidden="true">📱</span>
-            <h4>iPhone</h4>
-            <p>Experiência completa: scanner, Dex, AnimaPet, arcade e online 1v1 pelo Game Center.</p>
+    <!-- ═════════ criar ═════════ -->
+    <section class="section" id="criar">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Criar personagens</span>
+          <h2>Crie, ajuste e organize os seus Animas.</h2>
+          <p>Todo personagem vira um Anima da Dex, com retrato e quadros de animação, pronto para os jogos.</p>
+        </div>
+        <div class="features">
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">📷</div>
+            <h3>Scanner com IA</h3>
+            <p>Aponte a câmera e o app reconhece o que está na foto, sugere a identidade e recorta o fundo.</p>
+            <ul><li>A análise roda no próprio aparelho</li><li>Zoom, flash, importar da galeria e Deep Scan</li></ul>
           </article>
-          <article class="platform">
-            <span class="icon" aria-hidden="true">🤖</span>
-            <h4>Android</h4>
-            <p>O mesmo console retro no Android, com Dex, AnimaPet e todo o arcade.</p>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🧪</div>
+            <h3>Laboratório</h3>
+            <p>Monte personagens peça por peça em cinco estilos: Animado, Blocos, Humanos, Robôs e Criaturas.</p>
+            <ul><li>181 estilos prontos para começar</li><li>Animado e Blocos ganham boneco 3D e jogam vivos nos jogos 3D</li></ul>
           </article>
-          <article class="platform">
-            <span class="icon" aria-hidden="true">⌚</span>
-            <h4>Apple Watch</h4>
-            <p>Cuide do anima e jogue minigames feitos sob medida para o relógio.</p>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">✏️</div>
+            <h3>Desenhar</h3>
+            <p>Desenhe o seu personagem parte por parte, com camadas de base, sombra, detalhes e contorno.</p>
+            <ul><li>Comece do zero ou de 6 bases prontas</li><li>Use uma imagem de referência para decalcar</li></ul>
           </article>
-          <article class="platform">
-            <span class="icon" aria-hidden="true">⌚</span>
-            <h4>Wear OS</h4>
-            <p>Seus animas sincronizados com o telefone, com minigames no pulso.</p>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🦴</div>
+            <h3>Rig Animado</h3>
+            <p>Dê movimento a um Anima que é só foto: o esqueleto se monta sozinho pela silhueta e vira quadros de animação.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">✂️</div>
+            <h3>Recorte e efeitos</h3>
+            <p>Refine o recorte com melhorar, borracha e corte manual, e aplique um de 9 efeitos — Pixelado, Neon Arcade, Game Boy, Brinquedo e outros.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🗂️</div>
+            <h3>Minha Dex</h3>
+            <p>Busca, filtros, favoritos e ações em lote. Exporte e importe em .adex — e mande Animas do celular para a TV ou o computador pela rede, com um QR code.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- ═════════ jogar junto ═════════ -->
+    <section class="section" id="juntos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Jogar junto</span>
+          <h2>No sofá ou cada um na sua casa.</h2>
+          <p>Até 4 pessoas por partida, do jeito que for melhor para a turma.</p>
+        </div>
+        <div class="together">
+          <article class="card feature">
+            <h3>No mesmo aparelho</h3>
+            <p>Tela dividida e um controle por pessoa em 31 minigames e nos Big Games. Ligue o celular ou o tablet na TV e chame a família.</p>
+          </article>
+          <article class="card feature">
+            <h3>Rede local <span class="tag beta">BETA</span></h3>
+            <p>Dois a quatro aparelhos no mesmo Wi-Fi, sem precisar de internet. Quem cria a sala recebe um código de 5 dígitos para os outros entrarem.</p>
+          </article>
+          <article class="card feature">
+            <h3>Pela internet <span class="tag beta">BETA</span></h3>
+            <p>Jogue com amigos em outras casas pelo servidor do Anima PlayDEX. Quem criou a sala aprova cada pedido para entrar, e os pacotes da partida viajam cifrados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ mais ═════════ -->
+    <section class="section" id="mais">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Playground</span>
+          <h2>Muito além dos jogos.</h2>
+        </div>
+        <div class="features">
+          <article class="card feature"><div class="icon" aria-hidden="true">🐣</div><h3>AnimaPet</h3><p>Um bichinho virtual num aparelhinho de bolso: alimente, brinque, cuide e limpe o seu Anima, e troque a cor da carcaça.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🎭</div><h3>Teatro dos Heróis</h3><p>Cenas animadas num palco com cortinas e plateia, estreladas pelos seus Animas.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">💿</div><h3>Tocador de músicas</h3><p>86 faixas, das trilhas dos jogos às originais, com busca, aleatório e repetir.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🌳</div><h3>Praça</h3><p>Até cinco Animas passeando juntos.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">✉️</div><h3>Correio</h3><p>Mensagens e Animas novos para baixar direto na sua Dex.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🏅</div><h3>Perfil</h3><p>Estatísticas da Dex, recordes por jogo, insígnias e o progresso de cada Big Game.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ galeria ═════════ -->
     <section class="section" id="galeria">
       <div class="wrap">
         <div class="section-head">
-          <h3>Capturas oficiais do produto em uso.</h3>
+          <span class="kicker">Galeria</span>
+          <h2>Direto do jogo.</h2>
         </div>
-
+<!--GALERIA-INICIO-->
         <div class="gallery">
-          <article class="shot">
-            <figure>
-              <img loading="lazy" decoding="async" src="./0.PNG" alt="Captura de tela do Anima PlayDEX">
-            </figure>
-          </article>
+          <figure><img src="./assets/galeria/partida-turbo-racers.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Turbo Racers · corrida em Neo City"><figcaption>Turbo Racers · corrida em Neo City</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-smash-mechas.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Smash Mechas · Batalha com 4 mechas"><figcaption>Smash Mechas · Batalha com 4 mechas</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-sports-rage.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Sports Rage · futebol 2 contra 2"><figcaption>Sports Rage · futebol 2 contra 2</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-bubble-blaster-dividida.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Bubble Blaster · tela dividida para 4"><figcaption>Bubble Blaster · tela dividida para 4</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-bubble-blaster-quintal.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Bubble Blaster · Pegue a Bandeira em primeira pessoa"><figcaption>Bubble Blaster · Pegue a Bandeira em primeira pessoa</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-pixel-quest.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Pixel Quest · cooperação de 4"><figcaption>Pixel Quest · cooperação de 4</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-board-verse-tabuleiro.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Board Verse · o tabuleiro do Espaço Sideral"><figcaption>Board Verse · o tabuleiro do Espaço Sideral</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-turbo-racers-crazy-races.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Turbo Racers · Crazy Races"><figcaption>Turbo Racers · Crazy Races</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-smash-lutas-urbanas.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Smash Mechas · Lutas Urbanas"><figcaption>Smash Mechas · Lutas Urbanas</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-fort-frenzy.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Fort Frenzy · defesa do bairro"><figcaption>Fort Frenzy · defesa do bairro</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-glimmer.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Glimmer · luz e sombras"><figcaption>Glimmer · luz e sombras</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-scifi-adventures.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Scifi Adventures · plataforma no espaço"><figcaption>Scifi Adventures · plataforma no espaço</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-turbo-racers-batalha.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Turbo Racers · batalha 3D"><figcaption>Turbo Racers · batalha 3D</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-sports-rage-hoquei.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Sports Rage · hóquei"><figcaption>Sports Rage · hóquei</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-pixel-quest-neve.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Pixel Quest · mundo de gelo"><figcaption>Pixel Quest · mundo de gelo</figcaption></figure>
+          <figure><img src="./assets/galeria/partida-smash-mechas-vulcao.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Smash Mechas · arena do vulcão"><figcaption>Smash Mechas · arena do vulcão</figcaption></figure>
+          <figure><img src="./assets/galeria/sala-big-games.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A sala dos Big Games"><figcaption>A sala dos Big Games</figcaption></figure>
+          <figure><img src="./assets/galeria/catalogo-minigames-desktop.webp" width="1280" height="720" loading="lazy" decoding="async" alt="O catálogo de minigames"><figcaption>O catálogo de minigames</figcaption></figure>
+        </div>
+        <h3 class="sub">No celular</h3>
+        <div class="phones">
+          <figure><img src="./assets/galeria/celular-home.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Tela inicial"><figcaption>Tela inicial</figcaption></figure>
+          <figure><img src="./assets/galeria/celular-dex.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Minha Dex"><figcaption>Minha Dex</figcaption></figure>
+          <figure><img src="./assets/galeria/celular-ficha.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Ficha do Anima"><figcaption>Ficha do Anima</figcaption></figure>
+          <figure><img src="./assets/galeria/celular-lab-perfis.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Laboratório"><figcaption>Laboratório</figcaption></figure>
+          <figure><img src="./assets/galeria/celular-animapet.webp" width="540" height="1170" loading="lazy" decoding="async" alt="AnimaPet"><figcaption>AnimaPet</figcaption></figure>
+        </div>
+<!--GALERIA-FIM-->
+      </div>
+    </section>
 
-          <article class="shot">
-            <figure>
-              <img loading="lazy" decoding="async" src="./1.PNG" alt="Captura de tela do Anima PlayDEX">
-            </figure>
-          </article>
-
-          <article class="shot">
-            <figure>
-              <img loading="lazy" decoding="async" src="./2.PNG" alt="Captura de tela do Anima PlayDEX">
-            </figure>
-          </article>
-
-          <article class="shot">
-            <figure>
-              <img loading="lazy" decoding="async" src="./3.PNG" alt="Captura de tela do Anima PlayDEX">
-            </figure>
-          </article>
-
-          <article class="shot">
-            <figure>
-              <img loading="lazy" decoding="async" src="./4.PNG" alt="Captura de tela do Anima PlayDEX">
-            </figure>
-          </article>
-
-          <article class="shot">
-            <figure>
-              <img loading="lazy" decoding="async" src="./6.PNG" alt="Captura de tela do Anima PlayDEX">
-            </figure>
-          </article>
+    <!-- ═════════ para todo mundo ═════════ -->
+    <section class="section" id="acessibilidade">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Para todo mundo</span>
+          <h2>Do jeito que você joga melhor.</h2>
+        </div>
+        <div class="features">
+          <article class="card feature"><h3>15 idiomas</h3><p>Português, inglês, espanhol, francês, alemão, italiano, japonês, coreano, chinês simplificado e tradicional, indonésio, hindi, árabe, turco e russo.</p></article>
+          <article class="card feature"><h3>Leitura e cores</h3><p>Texto em 100%, 125% ou 150%, cores para daltonismo (protanopia, deuteranopia e tritanopia), alto contraste e tema claro ou escuro.</p></article>
+          <article class="card feature"><h3>Controle, teclado e toque</h3><p>Toda tela e todo jogo funcionam com controle, teclado ou toque. No celular e no tablet, também deitado.</p></article>
+          <article class="card feature"><h3>Reduzir movimento</h3><p>Menos animação e balanço na tela para quem prefere.</p></article>
+          <article class="card feature"><h3>Filtros de tela</h3><p>CRT, Arcade RGB, Pixel Perfect, Dreamy, VHS Retrô e HD-2D Glow — ou a imagem original.</p></article>
+          <article class="card feature"><h3>Desempenho</h3><p>Escolha entre economizar bateria ou jogar a até 120 quadros por segundo nos aparelhos que aguentam.</p></article>
         </div>
       </div>
     </section>
 
+    <!-- ═════════ plataformas ═════════ -->
+    <section class="section" id="plataformas">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Plataformas</span>
+          <h2>Do bolso para a TV e para o pulso.</h2>
+        </div>
+        <div class="platforms">
+          <article class="card platform"><h3>iPhone e iPad</h3><p>Tudo: scanner, Laboratório, Desenho, Dex, minigames e Big Games, com placar no Game Center.</p></article>
+          <article class="card platform"><h3>Android</h3><p>Celular e tablet com o app completo e placar no Google Play Games.</p></article>
+          <article class="card platform"><h3>Android TV e Google TV</h3><p>Os jogos na tela grande com controle. A Dex chega do celular pela rede.</p></article>
+          <article class="card platform"><h3>Apple Watch</h3><p>Os seus Animas no pulso, com 10 minigames feitos para o relógio.</p></article>
+          <article class="card platform"><h3>Wear OS</h3><p>Os seus Animas sincronizados com o celular e 10 minigames no relógio.</p></article>
+          <article class="card platform"><h3>Mac, Windows e Linux <span class="tag cyan">EM BREVE</span></h3><p>A versão de computador chega à Steam, com teclado, mouse e controle.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ perguntas ═════════ -->
+    <section class="section" id="perguntas">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Perguntas</span>
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <details class="card"><summary>O Anima PlayDEX é grátis?</summary><div>
+            <p>Sim. No celular e no tablet, os 60 minigames, a Dex, o scanner, o Laboratório e o Desenho são grátis, com anúncios entre as partidas.</p>
+            <p>A compra única <b>Recursos Premium</b> libera os Big Games (o Board Verse já vem com um tabuleiro grátis para uma pessoa), o multiplayer no mesmo aparelho e o backup. <b>Remover anúncios</b> é outra compra única.</p>
+          </div></details>
+          <details class="card"><summary>Preciso de internet para jogar?</summary><div>
+            <p>Não. Os jogos, a Dex e o scanner funcionam sem internet, e a rede local usa só o Wi-Fi. A internet serve para jogar com quem está longe, baixar Animas no Correio e mostrar os anúncios.</p>
+          </div></details>
+          <details class="card"><summary>Minhas fotos vão para algum servidor?</summary><div>
+            <p>Não. As fotos e a Dex ficam no seu aparelho, e o reconhecimento do scanner roda nele. Numa sala de jogo em rede, os outros participantes veem o nome e a foto do Anima que você escolheu para jogar. Detalhes na <a href="politica-privacidade.html">Política de Privacidade</a>.</p>
+          </div></details>
+          <details class="card"><summary>Quantas pessoas podem jogar juntas?</summary><div>
+            <p>Até 4 por partida: no mesmo aparelho, cada uma com o seu controle, ou em até 4 aparelhos pela rede local ou pela internet (em fase Beta).</p>
+          </div></details>
+          <details class="card"><summary>Funciona com controle?</summary><div>
+            <p>Sim. Todas as telas e todos os jogos funcionam com controle Bluetooth, teclado ou toque.</p>
+          </div></details>
+          <details class="card"><summary>Posso levar os meus Animas para outro aparelho?</summary><div>
+            <p>Sim. Exporte a Dex em arquivo .adex e importe no outro aparelho, ou mande do celular para a TV ou o computador pela ponte Wi-Fi com QR code.</p>
+          </div></details>
+        </div>
+
+        <div class="card cta">
+          <h2>Comece a sua Dex hoje.</h2>
+          <p>O app já vem com 20 Animas prontos para jogar desde o primeiro minuto.</p>
+          <div class="store-badges">
+            <a href="https://apps.apple.com/br/app/anima-playdex/id6771863972" target="_blank" rel="noopener"><img src="./ios-download.png" width="156" height="52" alt="Baixar na App Store"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.animalabs.animaplaydex" target="_blank" rel="noopener"><img src="./android-download.png" width="175" height="52" alt="Disponível no Google Play"></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <strong style="color: var(--text); letter-spacing: 0.12em; text-transform: uppercase;">Anima PlayDEX</strong>
-        <div style="margin-top: 6px;">© 2026 AnimaLabs. Todos os direitos reservados.</div>
+        <strong style="color: var(--text); font-family: var(--display); font-weight: 400; font-size: 1.2rem;">Anima PlayDEX</strong>
+        <div>© 2026 AnimaLabs. Todos os direitos reservados.</div>
       </div>
-      <div class="footer-links" aria-label="Links legais">
+      <nav class="footer-links" aria-label="Links do rodapé">
         <a href="suporte.html">Suporte</a>
         <a href="politica-privacidade.html">Política de Privacidade</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-      </div>
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="./en/index.html" hreflang="en" lang="en">English</a>
+        <a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">YouTube</a>
+      </nav>
     </div>
   </footer>
-
-  <script>
-    // Troca a fachada pelo player só no clique. Usa youtube-nocookie.com: nesse
-    // domínio o YouTube não grava cookie de rastreio antes de o vídeo tocar.
-    // autoplay=1 é o que faz o clique valer como um clique só — quem apertou
-    // play já quis assistir.
-    (function () {
-      var btn = document.getElementById('videoPlay');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var shell = document.getElementById('videoShell');
-        var id = btn.dataset.videoId;
-        var frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + id +
-                    '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-        frame.title = btn.dataset.videoTitle || 'Vídeo';
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        frame.allowFullscreen = true;
-        shell.replaceChild(frame, btn);
-        frame.focus();
-      });
-    })();
-  </script>
+  <script src="./assets/site.js" defer></script>
 </body>
 </html>

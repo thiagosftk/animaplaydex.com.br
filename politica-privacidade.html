@@ -3,244 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102218">
   <title>Política de Privacidade — Anima PlayDEX</title>
-  <style>
-    :root {
-      --bg: #08120c;
-      --panel: rgba(11, 18, 14, 0.82);
-      --border: rgba(126, 217, 145, 0.14);
-      --border-strong: rgba(126, 217, 145, 0.28);
-      --text: #f4f7f4;
-      --muted: #b3c4b8;
-      --soft: #7c9484;
-      --accent: #76e38f;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
-      --radius-xl: 30px;
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(118, 227, 143, 0.12), transparent 28%),
-        radial-gradient(circle at 85% 20%, rgba(255, 157, 91, 0.12), transparent 26%),
-        radial-gradient(circle at 50% 100%, rgba(255, 95, 87, 0.12), transparent 28%),
-        linear-gradient(180deg, #08120c 0%, #0c1710 50%, #09110d 100%);
-      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.18));
-      opacity: 0.22;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(8, 18, 12, 0.9), rgba(8, 18, 12, 0.64));
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .topbar-inner {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-      padding: 16px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(210, 60, 60, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
-      border: 1px solid rgba(255,255,255,0.1);
-      position: relative;
-      flex: 0 0 auto;
-    }
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .brand h1,
-    .brand p { margin: 0; }
-    .brand h1 {
-      font-size: 1rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-    .brand p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .nav a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 0.95rem;
-      transition: 180ms ease;
-    }
-    .nav a:hover {
-      border-color: var(--border);
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-    }
-    .hero {
-      padding: 56px 0 26px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(118, 227, 143, 0.08);
-      color: #d7ffe0;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(118, 227, 143, 0.95);
-    }
-    .hero h2 {
-      margin: 18px 0 14px;
-      font-size: clamp(2.2rem, 5vw, 4.4rem);
-      line-height: 0.96;
-      letter-spacing: -0.06em;
-    }
-    .hero p {
-      margin: 0;
-      max-width: 62ch;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 32px;
-      box-shadow: var(--shadow);
-    }
-    h1 { line-height: 1.2; margin-top: 0; }
-    h2 { margin-top: 32px; color: #ffffff; }
-    h3 { margin-top: 24px; color: #ffffff; }
-    p, li { color: var(--muted); }
-    strong { color: var(--text); }
-    a { color: #d7ffe0; }
-    a:hover { text-decoration: underline; }
-    ul { padding-left: 22px; }
-    .topnav {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .topnav a {
-      background: rgba(118, 227, 143, 0.08);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 8px 13px;
-      color: #d7ffe0;
-      font-size: 14px;
-    }
-    .updated {
-      color: #d8d5ff;
-      font-weight: 600;
-    }
-    .footer {
-      margin: 24px 0 40px;
-      color: var(--soft);
-      font-size: 13px;
-      text-align: center;
-    }
-    .footer-inner {
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    @media (max-width: 720px) {
-      .topbar-inner { align-items: flex-start; }
-      .nav { justify-content: flex-start; }
-      .hero { padding-top: 36px; }
-      .card { padding: 24px; }
-    }
-  </style>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#120c2e">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="alternate" hreflang="en" href="./privacy-policy.html">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html" aria-label="Ir para a página inicial">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./AppLogo.png" alt="">
-        </span>
-        <span>
-          <h1>Anima PlayDEX</h1>
-          <p>scanner, Dex, pet virtual e arcade</p>
-        </span>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Anima PlayDEX — página inicial">
+        <img src="./assets/logo.webp" width="42" height="42" alt="">
+        <strong>Anima PlayDEX</strong>
       </a>
-      <nav class="nav" aria-label="Navegação principal">
+      <nav class="nav" id="nav" aria-label="Navegação">
         <a href="./index.html">Início</a>
-        <a href="./suporte.html">Suporte</a>
-        <a href="./politica-privacidade.html">Política em Português</a>
-        <a href="./privacy-policy.html">English Privacy Policy</a>
-        <a href="./termos-de-uso.html">Termos de Uso</a>
+        <a href="suporte.html">Suporte</a>
+        <a href="politica-privacidade.html" aria-current="page">Privacidade</a>
+        <a href="termos-de-uso.html">Termos</a>
       </nav>
+      <a class="lang" href="./privacy-policy.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir o menu">☰</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">Política oficial</span>
-      <h2>Privacidade, dados e direitos do usuário.</h2>
+    <section class="page-hero">
+      <span class="kicker">Privacidade</span>
+      <h1>Privacidade, dados e direitos do usuário.</h1>
       <p>Informações claras sobre privacidade, publicidade e tratamento de dados no Anima PlayDEX.</p>
     </section>
 
-    <section class="card">
+    <article class="card doc">
       <h1>Política de Privacidade — Anima PlayDEX</h1>
-      <p class="updated"><strong>Última atualização:</strong> Julho de 2026</p>
+      <p class="updated"><strong>Última atualização:</strong> Novembro de 2026</p>
 
       <p>O aplicativo <strong>Anima PlayDEX</strong> respeita sua privacidade e está comprometido em proteger os dados dos usuários.</p>
 
@@ -286,34 +84,61 @@
       <p>O aplicativo solicita acesso à câmera exclusivamente para o recurso de escanear Animas, e à galeria quando você opta por importar uma imagem.</p>
       <p>As fotos capturadas ou importadas, assim como os registros da sua Dex, ficam <strong>armazenados localmente no seu dispositivo</strong>. Elas não são enviadas a servidores da AnimaLabs.</p>
 
-      <h2>7. Serviços de jogos (Game Center e Google Play Games)</h2>
-      <p>O aplicativo integra o <strong>Game Center</strong> (Apple) e o <strong>Google Play Games</strong> (Google) para autenticação de jogador, placares de líderes, conquistas e partidas online entre usuários.</p>
+      <h2>7. Jogar com outros aparelhos (rede local e internet)</h2>
+      <p>Alguns jogos permitem partidas entre aparelhos. Esse recurso está em fase <strong>Beta</strong>.</p>
+      <ul>
+        <li><strong>Rede local:</strong> os aparelhos conversam diretamente pelo mesmo Wi-Fi. Nada passa por servidores da AnimaLabs.</li>
+        <li><strong>Pela internet:</strong> as partidas passam por um servidor da AnimaLabs, hospedado num provedor de infraestrutura em nuvem, que apenas repassa os pacotes entre os aparelhos da sala. Os pacotes da partida viajam cifrados.</li>
+        <li><strong>Sem conta:</strong> para jogar pela internet não é preciso criar conta nem informar nome ou e-mail. O app gera uma identidade anônima aleatória; o servidor recebe só um resumo dela e o endereço IP da conexão (necessário para entregar os pacotes), mantidos em memória enquanto a sala existe, para limitar abusos (como o número de salas abertas). Um resumo pode ser guardado numa lista de bloqueio em caso de abuso.</li>
+        <li><strong>O que os outros participantes veem:</strong> o nome e a foto do Anima que você escolheu para jogar e as suas jogadas na partida. Quem cria uma sala precisa aprovar cada pedido para entrar.</li>
+        <li>O conteúdo das partidas não é usado para publicidade nem vendido.</li>
+      </ul>
+
+      <h2>8. Placares (Game Center e Google Play Games)</h2>
+      <p>O aplicativo integra o <strong>Game Center</strong> (Apple) e o <strong>Google Play Games</strong> (Google) para autenticação de jogador e placares de líderes. Partidas com várias pessoas ou entre aparelhos não enviam pontuação.</p>
       <p>Os dados processados por esses serviços (como identificador e apelido de jogador e pontuações) são regidos pelas políticas de privacidade da Apple e do Google.</p>
 
-      <h2>8. Compras no aplicativo</h2>
+      <h2>9. Conteúdo do Correio e configurações</h2>
+      <p>O aplicativo consulta arquivos públicos de configuração e do Correio (mensagens e Animas para baixar) hospedados neste site. Essas consultas não enviam dados da sua Dex.</p>
+
+      <h2>10. Compras no aplicativo</h2>
       <p>As compras opcionais são processadas exclusivamente pela App Store (Apple) ou pelo Google Play (Google). O aplicativo não coleta nem tem acesso a dados de pagamento, como números de cartão.</p>
 
-      <h2>9. Backups</h2>
+      <h2>11. Backups</h2>
       <p>Os backups dos dados do aplicativo são criados apenas por iniciativa do usuário e podem ser salvos no armazenamento do dispositivo ou em um serviço de nuvem conectado por você (como iCloud, Google Drive, OneDrive ou Dropbox), <strong>na sua própria conta</strong>.</p>
       <p>A AnimaLabs não tem acesso ao conteúdo desses backups.</p>
 
-      <h2>10. Segurança</h2>
+      <h2>12. Segurança</h2>
       <p>Adotamos medidas razoáveis para proteger as informações processadas pelo aplicativo.</p>
       <p>No entanto, nenhum método de transmissão ou armazenamento eletrônico é totalmente seguro.</p>
 
-      <h2>11. Alterações nesta Política</h2>
+      <h2>13. Alterações nesta Política</h2>
       <p>Esta Política de Privacidade poderá ser atualizada periodicamente.</p>
       <p>A versão mais recente estará sempre disponível nesta página.</p>
 
-      <h2>12. Contato</h2>
+      <h2>14. Contato</h2>
       <p>Em caso de dúvidas sobre esta Política de Privacidade, entre em contato:</p>
       <p><strong>AnimaLabs</strong><br>
-      <strong>Email:</strong> <a href="mailto:tklabs.enterprise@gmail.com">tklabs.enterprise@gmail.com</a></p>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-inner">© 2026 AnimaLabs — Anima PlayDEX</div>
-    </footer>
+      <strong>Email:</strong> <a href="mailto:developer@animaplaydex.com.br">developer@animaplaydex.com.br</a></p>
+    
+    
+    </article>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong style="color: var(--text); font-family: var(--display); font-weight: 400; font-size: 1.2rem;">Anima PlayDEX</strong>
+        <div>© 2026 AnimaLabs. Todos os direitos reservados.</div>
+      </div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="suporte.html">Suporte</a>
+        <a href="politica-privacidade.html">Política de Privacidade</a>
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="privacy-policy.html">English</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./assets/site.js" defer></script>
 </body>
 </html>
