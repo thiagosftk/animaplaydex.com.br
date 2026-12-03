@@ -8,12 +8,19 @@
   <meta name="theme-color" content="#120c2e">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="alternate" hreflang="pt-BR" href="../index.html">
-  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="canonical" href="https://animaplaydex.com.br/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://animaplaydex.com.br/">
+  <link rel="alternate" hreflang="en" href="https://animaplaydex.com.br/en/">
+  <link rel="alternate" hreflang="x-default" href="https://animaplaydex.com.br/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://animaplaydex.com.br/en/">
+  <meta property="og:site_name" content="Anima PlayDEX">
   <meta property="og:title" content="Anima PlayDEX — Create your Animas and play with them">
   <meta property="og:description" content="60 minigames, 9 Big Games, a character Lab and multiplayer on one device or over the network.">
-  <meta property="og:image" content="../assets/sala-big-games.webp">
+  <meta property="og:image" content="https://animaplaydex.com.br/video-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
@@ -30,7 +37,7 @@
         <a href="#together">Play together</a>
         <a href="#platforms">Platforms</a>
         <a href="#faq">FAQ</a>
-        <a href="../suporte.html">Support</a>
+        <a href="../support.html">Support</a>
       </nav>
       <a class="lang" href="../index.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
       <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open the menu">☰</button>
@@ -60,9 +67,10 @@
           <div class="hero-numbers" aria-label="The game in numbers">
             <div class="num"><strong>60</strong><span>minigames</span></div>
             <div class="num"><strong>9</strong><span>Big Games</span></div>
-            <div class="num"><strong>18</strong><span>online games</span></div>
-            <div class="num"><strong>15</strong><span>languages</span></div>
+            <div class="num"><strong>25</strong><span>online games</span></div>
+            <div class="num"><strong>19</strong><span>languages</span></div>
           </div>
+          <p class="press-start" aria-hidden="true">▶ PRESS START <b>·</b> 1P 2P 3P 4P</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="glow"></div>
@@ -103,7 +111,7 @@
           <h2>See Anima PlayDEX in action.</h2>
         </div>
         <div class="video-shell" id="videoShell">
-          <button class="video-facade" type="button" id="videoPlay" data-video-id="DpSydxOJQ5Q" data-video-title="Anima PlayDEX Gameplay Trailer" aria-label="Play the Anima PlayDEX trailer">
+          <button class="video-facade" type="button" id="videoPlay" data-video-id="XS5ySV-MoUE" data-video-title="Anima PlayDEX — Trailer" aria-label="Play the Anima PlayDEX trailer">
             <img src="../video-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
             <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
           </button>
@@ -111,8 +119,16 @@
         <p class="video-caption">
           <span>YouTube only loads when you press play.</span>
           <a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">Anima Labs Games channel</a>
-          <a href="https://www.youtube.com/watch?v=DpSydxOJQ5Q" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a href="https://www.youtube.com/watch?v=XS5ySV-MoUE" target="_blank" rel="noopener">Watch on YouTube</a>
         </p>
+<!--VIDEOS-INICIO-->
+        <h3 class="sub">Latest videos from the channel</h3>
+        <div class="videos" role="group" aria-label="Latest videos from the channel">
+          <button class="vid" type="button" data-video-id="XS5ySV-MoUE" data-video-title="Trailer nostalgia" aria-label="Watch: Trailer nostalgia"><img src="../assets/videos/XS5ySV-MoUE.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="vid-play" aria-hidden="true">▶</span><span class="vid-info"><b>Trailer nostalgia</b><time datetime="2026-12-02">Dec 2, 2026</time></span></button>
+          <button class="vid" type="button" data-video-id="DpSydxOJQ5Q" data-video-title="Anima PlayDEX Gameplay Trailer" aria-label="Watch: Anima PlayDEX Gameplay Trailer"><img src="../assets/videos/DpSydxOJQ5Q.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="vid-play" aria-hidden="true">▶</span><span class="vid-info"><b>Anima PlayDEX Gameplay Trailer</b><time datetime="2026-08-10">Aug 10, 2026</time></span></button>
+          <a class="vid vid-canal" href="https://www.youtube.com/@animalabsgames?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe to the Anima Labs Games channel"><span class="vid-canal-logo"><img src="../assets/animalabs-logo.webp" width="720" height="331" loading="lazy" decoding="async" alt=""></span><span class="vid-info"><b>More on the channel</b><span class="vid-acao">Subscribe</span></span></a>
+        </div>
+        <!--VIDEOS-FIM-->
       </div>
     </section>
 
@@ -225,11 +241,12 @@
             <p>Dice, spaces, surprises and a minigame every round, with four Animas competing.</p>
             <ul>
               <li>6 boards: Tropical Island, Love Island, Atlantis, Lençóis Sands, Kart Track and Outer Space</li>
-              <li>Minigames mode to play just the challenges</li>
+              <li>Stage events: the Furious Anima, a boss battle, shifting spaces and the vault</li>
+              <li>Minigames mode as a series of 3, 5 or 10 challenges, with a podium at the end</li>
               <li>3-round, 5-round or long parties</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag cyan">1–4 on one device</span></div>
+          <div class="tags"><span class="tag cyan">1–4 on one device</span><span class="tag green">up to 4 devices</span><span class="tag beta">BETA</span></div>
         </div>
         <div class="game-data" id="gd-fort">
           <div>
@@ -265,9 +282,10 @@
             <ul>
               <li>4 regions and 25 stages, with the Boss Rush and a secret stage</li>
               <li>Double jump, charged shot and shield</li>
+              <li>Co-op campaign for two on one device or on 2 devices</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">1 player</span></div>
+          <div class="tags"><span class="tag cyan">1–2 on one device</span><span class="tag green">2 devices</span><span class="tag beta">BETA</span></div>
         </div>
       </div>
     </section>
@@ -282,7 +300,7 @@
         <div class="mini-grid">
           <article class="card mini-card"><div class="big">14</div><h3>in 3D</h3><p>Table soccer, tennis, basketball, volleyball, pinball, endless runners and more — and characters with a 3D figure play as themselves.</p></article>
           <article class="card mini-card"><div class="big">31</div><h3>on one device</h3><p>2 to 4 people, each with their own controller. Empty seats are filled by the CPU.</p></article>
-          <article class="card mini-card"><div class="big">13</div><h3>across devices</h3><p>Checkers, Dominoes, Poker, Ludo, Super Tennis, Volleyball, Boom Balloon and more over your local network or the internet <span class="tag beta">BETA</span></p></article>
+          <article class="card mini-card"><div class="big">18</div><h3>across devices</h3><p>Checkers, Dominoes, Poker, Ludo, Memory Game, Spot It, Anima Connect, the 3D sports, Boom Balloon and more over your local network or the internet <span class="tag beta">BETA</span></p></article>
         </div>
 <!--MINI3D-INICIO-->
         <div class="gallery mini3d">
@@ -305,12 +323,12 @@
             <li class="chip" title="plays across devices, multiplayer on one device, 3D">Super Tennis<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (plays across devices, multiplayer on one device, 3D)</span></li>
             <li class="chip" title="multiplayer on one device">Bash Ball<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
             <li class="chip" title="multiplayer on one device">Anima Survivors<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
-            <li class="chip" title="multiplayer on one device">Anima Connect<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
+            <li class="chip" title="plays across devices, multiplayer on one device">Anima Connect<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (plays across devices, multiplayer on one device)</span></li>
             <li class="chip">Find Animas</li>
-            <li class="chip" title="multiplayer on one device">Spot It<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
+            <li class="chip" title="plays across devices, multiplayer on one device">Spot It<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (plays across devices, multiplayer on one device)</span></li>
             <li class="chip" title="multiplayer on one device">Puzzle<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
             <li class="chip">Solitaire</li>
-            <li class="chip" title="multiplayer on one device">Memory Game<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
+            <li class="chip" title="plays across devices, multiplayer on one device">Memory Game<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (plays across devices, multiplayer on one device)</span></li>
             <li class="chip" title="multiplayer on one device">Amazing Maze<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
             <li class="chip" title="plays across devices">Checkers<i class="m net" aria-hidden="true"></i><span class="sr-only"> (plays across devices)</span></li>
             <li class="chip" title="plays across devices">Dominoes<i class="m net" aria-hidden="true"></i><span class="sr-only"> (plays across devices)</span></li>
@@ -346,8 +364,8 @@
             <li class="chip" title="plays across devices">Arena Artillery<i class="m net" aria-hidden="true"></i><span class="sr-only"> (plays across devices)</span></li>
             <li class="chip" title="3D">Shooter Pop<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
             <li class="chip" title="multiplayer on one device">Sokoban<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
-            <li class="chip" title="multiplayer on one device, 3D">Football<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device, 3D)</span></li>
-            <li class="chip" title="multiplayer on one device, 3D">Basketball<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device, 3D)</span></li>
+            <li class="chip" title="plays across devices, multiplayer on one device, 3D">Football<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (plays across devices, multiplayer on one device, 3D)</span></li>
+            <li class="chip" title="plays across devices, multiplayer on one device, 3D">Basketball<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (plays across devices, multiplayer on one device, 3D)</span></li>
             <li class="chip" title="plays across devices, 3D">Volleyball<i class="m net" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (plays across devices, 3D)</span></li>
             <li class="chip" title="3D">Handegg<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
             <li class="chip" title="multiplayer on one device">Shooting Gallery<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (multiplayer on one device)</span></li>
@@ -439,9 +457,11 @@
           <article class="card feature"><div class="icon" aria-hidden="true">🐣</div><h3>AnimaPet</h3><p>A virtual pet in a pocket gadget: feed, play with, care for and clean your Anima, and change the shell color.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">🎭</div><h3>Heroes Theater</h3><p>Animated scenes on a stage with curtains and an audience, starring your Animas.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">💿</div><h3>Music player</h3><p>86 tracks, from the game soundtracks to originals, with search, shuffle and repeat.</p></article>
-          <article class="card feature"><div class="icon" aria-hidden="true">🌳</div><h3>Plaza</h3><p>Up to five Animas hanging out together.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🌳</div><h3>Plaza</h3><p>A 3D pixel-art amusement park where up to 10 Animas stroll, ride, snack and play together — by day or by night, following the clock.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">✉️</div><h3>Mail</h3><p>Messages and new Animas to download straight into your Dex.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">🏅</div><h3>Profile</h3><p>Dex stats, high scores per game, badges and the progress of each Big Game.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🛰️</div><h3>Lobby and friends</h3><p>Join the room of any online game with a code, become friends with the people you played with and jump straight into a friend's match. The history keeps your last 50 matches.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">⭐</div><h3>Level and virtues</h3><p>Every Anima levels up by playing and being cared for, and grows four virtues: Courage, Intelligence, Friendship and Discipline.</p></article>
         </div>
       </div>
     </section>
@@ -492,7 +512,7 @@
           <h2>Play the way that suits you best.</h2>
         </div>
         <div class="features">
-          <article class="card feature"><h3>15 languages</h3><p>Portuguese, English, Spanish, French, German, Italian, Japanese, Korean, Simplified and Traditional Chinese, Indonesian, Hindi, Arabic, Turkish and Russian.</p></article>
+          <article class="card feature"><h3>19 languages</h3><p>Brazilian and European Portuguese, English, Spanish, French, German, Italian, Polish, Ukrainian, Russian, Turkish, Arabic, Hindi, Indonesian, Thai, Japanese, Korean and Simplified and Traditional Chinese.</p></article>
           <article class="card feature"><h3>Reading and colors</h3><p>Text at 100%, 125% or 150%, color-blind palettes (protanopia, deuteranopia and tritanopia), high contrast and light or dark themes.</p></article>
           <article class="card feature"><h3>Controller, keyboard and touch</h3><p>Every screen and every game works with a controller, keyboard or touch. Phones and tablets work in landscape too.</p></article>
           <article class="card feature"><h3>Reduce motion</h3><p>Less animation and screen shake for those who prefer it.</p></article>
@@ -534,7 +554,7 @@
             <p>No. The games, the Dex and the scanner work offline, and the local network only uses Wi-Fi. The internet is used to play with people far away, download Animas from the Mail and show ads.</p>
           </div></details>
           <details class="card"><summary>Are my photos sent to a server?</summary><div>
-            <p>No. Your photos and your Dex stay on your device, and the scanner's recognition runs on it. In an online room, the other players see the name and picture of the Anima you chose to play with. Details in the <a href="../privacy-policy.html">Privacy Policy</a>.</p>
+            <p>No. Your photos and your Dex stay on your device, and the scanner's recognition runs on it. In an online room, the other players see the name and picture of the Anima you chose to play with; people who become your friends in the Lobby also get your Profile nickname and picture. Details in the <a href="../privacy-policy.html">Privacy Policy</a>.</p>
           </div></details>
           <details class="card"><summary>How many people can play together?</summary><div>
             <p>Up to 4 per match: on one device, each with their own controller, or on up to 4 devices over the local network or the internet (in Beta).</p>
@@ -562,11 +582,14 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <strong style="color: var(--text); font-family: var(--display); font-weight: 400; font-size: 1.2rem;">Anima PlayDEX</strong>
-        <div>© 2026 AnimaLabs. All rights reserved.</div>
+        <strong class="marca-jogo">Anima PlayDEX</strong>
+        <div class="studio">
+          <img src="../assets/animalabs-logo.webp" width="720" height="331" loading="lazy" decoding="async" alt="Anima Labs Games">
+          <p>A game by <b>Anima Labs Games</b>.<br>© 2026 AnimaLabs. All rights reserved.</p>
+        </div>
       </div>
       <nav class="footer-links" aria-label="Footer links">
-        <a href="../suporte.html">Support</a>
+        <a href="../support.html">Support</a>
         <a href="../privacy-policy.html">Privacy Policy</a>
         <a href="../terms-of-use.html">Terms of Use</a>
         <a href="../index.html" hreflang="pt-BR" lang="pt-BR">Português</a>

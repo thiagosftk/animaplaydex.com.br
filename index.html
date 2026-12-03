@@ -8,12 +8,19 @@
   <meta name="theme-color" content="#120c2e">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-  <link rel="alternate" hreflang="pt-BR" href="./index.html">
-  <link rel="alternate" hreflang="en" href="./en/index.html">
+  <link rel="canonical" href="https://animaplaydex.com.br/">
+  <link rel="alternate" hreflang="pt-BR" href="https://animaplaydex.com.br/">
+  <link rel="alternate" hreflang="en" href="https://animaplaydex.com.br/en/">
+  <link rel="alternate" hreflang="x-default" href="https://animaplaydex.com.br/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://animaplaydex.com.br/">
+  <meta property="og:site_name" content="Anima PlayDEX">
   <meta property="og:title" content="Anima PlayDEX — Crie seus Animas e jogue com eles">
   <meta property="og:description" content="60 minigames, 9 Big Games, Laboratório de personagens e multiplayer no mesmo aparelho ou pela rede.">
-  <meta property="og:image" content="./assets/sala-big-games.webp">
+  <meta property="og:image" content="https://animaplaydex.com.br/video-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
@@ -61,9 +68,10 @@
           <div class="hero-numbers" aria-label="O jogo em números">
             <div class="num"><strong>60</strong><span>minigames</span></div>
             <div class="num"><strong>9</strong><span>Big Games</span></div>
-            <div class="num"><strong>18</strong><span>jogos em rede</span></div>
-            <div class="num"><strong>15</strong><span>idiomas</span></div>
+            <div class="num"><strong>25</strong><span>jogos em rede</span></div>
+            <div class="num"><strong>19</strong><span>idiomas</span></div>
           </div>
+          <p class="press-start" aria-hidden="true">▶ PRESS START <b>·</b> 1P 2P 3P 4P</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="glow"></div>
@@ -106,7 +114,7 @@
           <h2>Veja o Anima PlayDEX em ação.</h2>
         </div>
         <div class="video-shell" id="videoShell">
-          <button class="video-facade" type="button" id="videoPlay" data-video-id="DpSydxOJQ5Q" data-video-title="Anima PlayDEX Gameplay Trailer" aria-label="Reproduzir o trailer do Anima PlayDEX">
+          <button class="video-facade" type="button" id="videoPlay" data-video-id="XS5ySV-MoUE" data-video-title="Anima PlayDEX — Trailer" aria-label="Reproduzir o trailer do Anima PlayDEX">
             <img src="./video-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
             <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
           </button>
@@ -114,8 +122,16 @@
         <p class="video-caption">
           <span>O vídeo só carrega o YouTube quando você aperta o play.</span>
           <a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">Canal Anima Labs Games</a>
-          <a href="https://www.youtube.com/watch?v=DpSydxOJQ5Q" target="_blank" rel="noopener">Assistir no YouTube</a>
+          <a href="https://www.youtube.com/watch?v=XS5ySV-MoUE" target="_blank" rel="noopener">Assistir no YouTube</a>
         </p>
+<!--VIDEOS-INICIO-->
+        <h3 class="sub">Os últimos vídeos do canal</h3>
+        <div class="videos" role="group" aria-label="Os últimos vídeos do canal">
+          <button class="vid" type="button" data-video-id="XS5ySV-MoUE" data-video-title="Trailer nostalgia" aria-label="Assistir: Trailer nostalgia"><img src="./assets/videos/XS5ySV-MoUE.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="vid-play" aria-hidden="true">▶</span><span class="vid-info"><b>Trailer nostalgia</b><time datetime="2026-12-02">2 dez 2026</time></span></button>
+          <button class="vid" type="button" data-video-id="DpSydxOJQ5Q" data-video-title="Anima PlayDEX Gameplay Trailer" aria-label="Assistir: Anima PlayDEX Gameplay Trailer"><img src="./assets/videos/DpSydxOJQ5Q.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="vid-play" aria-hidden="true">▶</span><span class="vid-info"><b>Anima PlayDEX Gameplay Trailer</b><time datetime="2026-08-10">10 ago 2026</time></span></button>
+          <a class="vid vid-canal" href="https://www.youtube.com/@animalabsgames?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Inscreva-se no canal Anima Labs Games"><span class="vid-canal-logo"><img src="./assets/animalabs-logo.webp" width="720" height="331" loading="lazy" decoding="async" alt=""></span><span class="vid-info"><b>Mais no canal</b><span class="vid-acao">Inscreva-se</span></span></a>
+        </div>
+        <!--VIDEOS-FIM-->
       </div>
     </section>
 
@@ -230,11 +246,12 @@
             <p>Dado, casas, surpresas e um minigame a cada rodada, com quatro Animas na disputa.</p>
             <ul>
               <li>6 tabuleiros: Ilha Tropical, Ilha do Amor, Atlântida, Areia dos Lençóis, Kartódromo e Espaço Sideral</li>
-              <li>Modo Minigames para jogar só as provas</li>
+              <li>Eventos da fase: Anima Furioso, batalha contra o chefe, casas que mudam e o cofre</li>
+              <li>Modo Minigames em série de 3, 5 ou 10 provas, com pódio no fim</li>
               <li>Partidas de 3, 5 rodadas ou longas</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span></div>
+          <div class="tags"><span class="tag cyan">1 a 4 no aparelho</span><span class="tag green">até 4 aparelhos</span><span class="tag beta">BETA</span></div>
         </div>
         <div class="game-data" id="gd-fort">
           <div>
@@ -270,9 +287,10 @@
             <ul>
               <li>4 regiões e 25 fases, com o Desafio dos Chefes e uma fase secreta</li>
               <li>Pulo duplo, tiro carregado e escudo</li>
+              <li>Campanha em dupla no mesmo aparelho ou em 2 aparelhos</li>
             </ul>
           </div>
-          <div class="tags"><span class="tag">1 jogador</span></div>
+          <div class="tags"><span class="tag cyan">1 ou 2 no aparelho</span><span class="tag green">2 aparelhos</span><span class="tag beta">BETA</span></div>
         </div>
       </div>
     </section>
@@ -288,7 +306,7 @@
         <div class="mini-grid">
           <article class="card mini-card"><div class="big">14</div><h3>em 3D</h3><p>Futebol de botão, tênis, basquete, vôlei, pinball, corridas sem fim e mais — e quem tem boneco 3D joga com ele.</p></article>
           <article class="card mini-card"><div class="big">31</div><h3>no mesmo aparelho</h3><p>De 2 a 4 pessoas, cada uma com o seu controle. As vagas que sobram ficam com a CPU.</p></article>
-          <article class="card mini-card"><div class="big">13</div><h3>entre aparelhos</h3><p>Damas, Dominó, Poker, Ludo, Super Tennis, Vôlei, Boom Balloon e outros pela rede local ou pela internet <span class="tag beta">BETA</span></p></article>
+          <article class="card mini-card"><div class="big">18</div><h3>entre aparelhos</h3><p>Damas, Dominó, Poker, Ludo, Memory Game, Spot It, Anima Connect, os esportes 3D, Boom Balloon e outros pela rede local ou pela internet <span class="tag beta">BETA</span></p></article>
         </div>
 <!--MINI3D-INICIO-->
         <div class="gallery mini3d">
@@ -311,12 +329,12 @@
             <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho, 3D">Super Tennis<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho, 3D)</span></li>
             <li class="chip" title="várias pessoas no mesmo aparelho">Bash Ball<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
             <li class="chip" title="várias pessoas no mesmo aparelho">Anima Survivors<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
-            <li class="chip" title="várias pessoas no mesmo aparelho">Anima Connect<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho">Anima Connect<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho)</span></li>
             <li class="chip">Find Animas</li>
-            <li class="chip" title="várias pessoas no mesmo aparelho">Spot It<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho">Spot It<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho)</span></li>
             <li class="chip" title="várias pessoas no mesmo aparelho">Puzzle<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
             <li class="chip">Solitaire</li>
-            <li class="chip" title="várias pessoas no mesmo aparelho">Memory Game<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho">Memory Game<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho)</span></li>
             <li class="chip" title="várias pessoas no mesmo aparelho">Amazing Maze<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
             <li class="chip" title="joga entre aparelhos">Checkers<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
             <li class="chip" title="joga entre aparelhos">Dominoes<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
@@ -352,8 +370,8 @@
             <li class="chip" title="joga entre aparelhos">Arena Artillery<i class="m net" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos)</span></li>
             <li class="chip" title="3D">Shooter Pop<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
             <li class="chip" title="várias pessoas no mesmo aparelho">Sokoban<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
-            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Football<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
-            <li class="chip" title="várias pessoas no mesmo aparelho, 3D">Basketball<i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho, 3D">Football<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho, 3D)</span></li>
+            <li class="chip" title="joga entre aparelhos, várias pessoas no mesmo aparelho, 3D">Basketball<i class="m net" aria-hidden="true"></i><i class="m multi" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, várias pessoas no mesmo aparelho, 3D)</span></li>
             <li class="chip" title="joga entre aparelhos, 3D">Volleyball<i class="m net" aria-hidden="true"></i><i class="m d3" aria-hidden="true"></i><span class="sr-only"> (joga entre aparelhos, 3D)</span></li>
             <li class="chip" title="3D">Handegg<i class="m d3" aria-hidden="true"></i><span class="sr-only"> (3D)</span></li>
             <li class="chip" title="várias pessoas no mesmo aparelho">Shooting Gallery<i class="m multi" aria-hidden="true"></i><span class="sr-only"> (várias pessoas no mesmo aparelho)</span></li>
@@ -448,9 +466,11 @@
           <article class="card feature"><div class="icon" aria-hidden="true">🐣</div><h3>AnimaPet</h3><p>Um bichinho virtual num aparelhinho de bolso: alimente, brinque, cuide e limpe o seu Anima, e troque a cor da carcaça.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">🎭</div><h3>Teatro dos Heróis</h3><p>Cenas animadas num palco com cortinas e plateia, estreladas pelos seus Animas.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">💿</div><h3>Tocador de músicas</h3><p>86 faixas, das trilhas dos jogos às originais, com busca, aleatório e repetir.</p></article>
-          <article class="card feature"><div class="icon" aria-hidden="true">🌳</div><h3>Praça</h3><p>Até cinco Animas passeando juntos.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🌳</div><h3>Praça</h3><p>Um parque de diversões 3D em pixel art onde até 10 Animas passeiam, andam nos brinquedos, lancham e brincam juntos — de dia ou de noite, pelo relógio.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">✉️</div><h3>Correio</h3><p>Mensagens e Animas novos para baixar direto na sua Dex.</p></article>
           <article class="card feature"><div class="icon" aria-hidden="true">🏅</div><h3>Perfil</h3><p>Estatísticas da Dex, recordes por jogo, insígnias e o progresso de cada Big Game.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">🛰️</div><h3>Lobby e amigos</h3><p>Entre na sala de qualquer jogo em rede com um código, vire amigo de quem jogou com você e entre direto na partida de um amigo. O histórico guarda as últimas 50 partidas.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true">⭐</div><h3>Nível e virtudes</h3><p>Cada Anima sobe de nível jogando e cuidando, e evolui quatro virtudes: Coragem, Inteligência, Amizade e Disciplina.</p></article>
         </div>
       </div>
     </section>
@@ -503,7 +523,7 @@
           <h2>Do jeito que você joga melhor.</h2>
         </div>
         <div class="features">
-          <article class="card feature"><h3>15 idiomas</h3><p>Português, inglês, espanhol, francês, alemão, italiano, japonês, coreano, chinês simplificado e tradicional, indonésio, hindi, árabe, turco e russo.</p></article>
+          <article class="card feature"><h3>19 idiomas</h3><p>Português do Brasil e de Portugal, inglês, espanhol, francês, alemão, italiano, polonês, ucraniano, russo, turco, árabe, hindi, indonésio, tailandês, japonês, coreano e chinês simplificado e tradicional.</p></article>
           <article class="card feature"><h3>Leitura e cores</h3><p>Texto em 100%, 125% ou 150%, cores para daltonismo (protanopia, deuteranopia e tritanopia), alto contraste e tema claro ou escuro.</p></article>
           <article class="card feature"><h3>Controle, teclado e toque</h3><p>Toda tela e todo jogo funcionam com controle, teclado ou toque. No celular e no tablet, também deitado.</p></article>
           <article class="card feature"><h3>Reduzir movimento</h3><p>Menos animação e balanço na tela para quem prefere.</p></article>
@@ -547,7 +567,7 @@
             <p>Não. Os jogos, a Dex e o scanner funcionam sem internet, e a rede local usa só o Wi-Fi. A internet serve para jogar com quem está longe, baixar Animas no Correio e mostrar os anúncios.</p>
           </div></details>
           <details class="card"><summary>Minhas fotos vão para algum servidor?</summary><div>
-            <p>Não. As fotos e a Dex ficam no seu aparelho, e o reconhecimento do scanner roda nele. Numa sala de jogo em rede, os outros participantes veem o nome e a foto do Anima que você escolheu para jogar. Detalhes na <a href="politica-privacidade.html">Política de Privacidade</a>.</p>
+            <p>Não. As fotos e a Dex ficam no seu aparelho, e o reconhecimento do scanner roda nele. Numa sala de jogo em rede, os outros participantes veem o nome e a foto do Anima que você escolheu para jogar; quem vira seu amigo no Lobby recebe também o apelido e a foto do seu Perfil. Detalhes na <a href="politica-privacidade.html">Política de Privacidade</a>.</p>
           </div></details>
           <details class="card"><summary>Quantas pessoas podem jogar juntas?</summary><div>
             <p>Até 4 por partida: no mesmo aparelho, cada uma com o seu controle, ou em até 4 aparelhos pela rede local ou pela internet (em fase Beta).</p>
@@ -575,8 +595,11 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <strong style="color: var(--text); font-family: var(--display); font-weight: 400; font-size: 1.2rem;">Anima PlayDEX</strong>
-        <div>© 2026 AnimaLabs. Todos os direitos reservados.</div>
+        <strong class="marca-jogo">Anima PlayDEX</strong>
+        <div class="studio">
+          <img src="./assets/animalabs-logo.webp" width="720" height="331" loading="lazy" decoding="async" alt="Anima Labs Games">
+          <p>Um jogo da <b>Anima Labs Games</b>.<br>© 2026 AnimaLabs. Todos os direitos reservados.</p>
+        </div>
       </div>
       <nav class="footer-links" aria-label="Links do rodapé">
         <a href="suporte.html">Suporte</a>

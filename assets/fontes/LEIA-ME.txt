@@ -2,3 +2,4 @@ Fontes do site (as mesmas do jogo), todas sob a SIL Open Font License 1.1 (OFL-N
 - Nunito (Vernon Adams, Cyreal, Jacques Le Bailly) — texto
 - Lilita One (Juan Montoreano) — titulos
 - Press Start 2P (CodeMan38) — rotulos retro
+- VT323 (Peter Hull, The VT323 Project Authors) — letreiros de terminal/CRT (licenca em OFL-VT323.txt)

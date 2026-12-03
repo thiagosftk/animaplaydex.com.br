@@ -14,21 +14,40 @@
     });
   }
 
-  // video: a fachada vira o player do youtube-nocookie so quando a pessoa aperta o play
+  // video: a fachada vira o player do youtube-nocookie so quando a pessoa aperta o play. Os ULTIMOS VIDEOS do canal
+  // (os botoes .vid, gravados pelo scripts/site-videos.py) trocam o video do mesmo player.
+  var shell = document.getElementById('videoShell');
   var play = document.getElementById('videoPlay');
-  if (play) {
-    play.addEventListener('click', function () {
-      var shell = document.getElementById('videoShell');
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + play.dataset.videoId + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      frame.title = play.dataset.videoTitle || 'Video';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.allowFullscreen = true;
-      shell.replaceChild(frame, play);
-      frame.focus();
-    });
+  var link = document.querySelector('.video-caption a[href*="watch?v="]');
+  var vids = Array.prototype.slice.call(document.querySelectorAll('button.vid'));
+  function marcar(id) {
+    vids.forEach(function (v) { v.setAttribute('aria-pressed', v.dataset.videoId === id ? 'true' : 'false'); });
+    if (link) link.href = 'https://www.youtube.com/watch?v=' + id;
   }
+  function tocar(id, titulo) {
+    if (!shell || !id) return;
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    frame.title = titulo || 'Video';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    shell.innerHTML = '';
+    shell.appendChild(frame);
+    marcar(id);
+    frame.focus();
+  }
+  if (play) {
+    marcar(play.dataset.videoId);
+    play.addEventListener('click', function () { tocar(play.dataset.videoId, play.dataset.videoTitle); });
+  }
+  vids.forEach(function (v) {
+    v.addEventListener('click', function () {
+      tocar(v.dataset.videoId, v.dataset.videoTitle);
+      var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      shell.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
 
   // a estante dos Big Games
   var carts = Array.prototype.slice.call(document.querySelectorAll('.cart'));
