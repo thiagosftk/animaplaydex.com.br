@@ -251,6 +251,7 @@ img { display: block; max-width: 100%; height: auto; }
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .feature { padding: 24px; }
 .feature .icon { font-size: 1.8rem; line-height: 1; margin-bottom: 12px; }
+.feature .icon img { display: block; width: auto; height: 52px; max-width: 64px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
 .feature h3 { font-family: var(--display); font-weight: 400; font-size: 1.4rem; margin: 0 0 8px; }
 .feature p { margin: 0 0 10px; color: var(--muted); }
 .feature ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--muted); font-size: .97rem; }
