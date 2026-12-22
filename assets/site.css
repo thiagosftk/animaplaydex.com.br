@@ -208,10 +208,10 @@ img { display: block; max-width: 100%; height: auto; }
   text-shadow: 0 2px 0 #000, 0 0 8px rgba(0,0,0,.8);
   background: linear-gradient(180deg, transparent, rgba(6, 4, 20, .82) 55%);
 }
-/* as caixas nas duas prateleiras da estante (posicoes medidas na arte de 1672x944) */
-.room .na-estante { position: absolute; width: 7.5%; aspect-ratio: 640 / 917; pointer-events: none; }
+/* as caixas nas duas prateleiras da estante, 6 em cada (posicoes medidas na arte de 1672x944) */
+.room .na-estante { position: absolute; width: 5.3%; aspect-ratio: 640 / 917; pointer-events: none; }
 .room .na-estante img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); }
-.shelf { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.shelf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
 .cart {
   padding: 6px; border-radius: 14px; border: 2px solid transparent; background: transparent; cursor: pointer;
   transition: transform .18s, border-color .18s, background .18s;
@@ -307,7 +307,7 @@ img { display: block; max-width: 100%; height: auto; }
   .hero-art { max-width: 440px; order: -1; aspect-ratio: 1.25 / 1; }
   .hero-art .b3 { right: 3%; }
   .features, .together, .platforms, .mini-grid { grid-template-columns: 1fr 1fr; }
-  .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; }
 }
@@ -322,7 +322,7 @@ img { display: block; max-width: 100%; height: auto; }
   .hero { padding-top: 34px; }
   .hero-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps, .features, .together, .platforms, .mini-grid, .gallery { grid-template-columns: 1fr; }
-  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .game-detail { grid-template-columns: 1fr; padding: 20px; }
   .game-detail .tags { justify-content: flex-start; max-width: none; }
@@ -552,3 +552,80 @@ body::after {
 .vid-canal::after { display: none; }
 @media (max-width: 760px) { .videos { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .vid:hover, .vid:active { transform: none; } }
+
+/* ── Steam (lista de desejos), lancamento e multiplataforma ── */
+.steam-btn {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px 8px 10px;
+  background: linear-gradient(180deg, #2a475e, #171a21); color: #e6f2ff; text-decoration: none;
+  border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px #66c0f4, 4px 4px 0 var(--ink);
+  font-family: var(--crt); font-size: 1.2rem; line-height: 1.1;
+}
+.steam-btn b { font-weight: 400; color: #ffffff; }
+.steam-btn:hover { transform: translateY(-2px); background: linear-gradient(180deg, #3d6c8d, #1b2838); }
+.steam-logo { font-family: var(--pixel); font-size: .55rem; letter-spacing: .08em; padding: 7px 8px; background: #66c0f4; color: #0b1a29; box-shadow: 2px 2px 0 var(--ink); }
+.launch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 0; font-family: var(--crt); font-size: 1.5rem; color: var(--text); }
+.launch time { color: var(--gold); text-shadow: 2px 2px 0 var(--ink); }
+.launch-tag { font-family: var(--pixel); font-size: .58rem; letter-spacing: .08em; padding: 7px 9px; background: var(--pink); color: #2a0016; box-shadow: 3px 3px 0 var(--ink); animation: pisca 1.6s steps(1) infinite; }
+.multi-plat { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: 14px 0 0; max-width: 640px; }
+.multi-plat li { font-family: var(--crt); font-size: 1.02rem; line-height: 1; padding: 5px 7px; background: #150e3c; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--muted); }
+.multi-plat li:first-child { color: #c7e6fb; border-color: #66c0f4; }
+.platform-steam { display: grid; gap: 12px; align-content: start; box-shadow: inset 0 0 0 2px #66c0f4, var(--shadow); }
+.platform-steam .steam-btn { justify-self: start; }
+
+/* ── Holi Games: a festa dos Animas ── */
+#holi-games { position: relative; }
+.holi-head { display: grid; grid-template-columns: 150px minmax(0, 1fr) 250px; gap: 26px; align-items: center; margin-bottom: 26px; }
+.holi-head .section-head { margin-bottom: 0; }
+.holi-icon { width: 150px; height: auto; filter: drop-shadow(5px 5px 0 var(--ink)); }
+.holi-logo { width: 250px; height: auto; image-rendering: pixelated; justify-self: end; filter: drop-shadow(4px 4px 0 var(--ink)); }
+.holi-stage {
+  display: grid; grid-template-columns: 90px minmax(0, 1fr) 90px; gap: 18px; align-items: end; padding: 26px 22px 20px;
+  background:
+    linear-gradient(180deg, rgba(122, 22, 52, .55), transparent 30%),
+    radial-gradient(ellipse at 50% 120%, rgba(255, 208, 58, .22), transparent 60%),
+    #140b33;
+  border: 3px solid var(--ink); box-shadow: inset 0 6px 0 #7a1634, inset 0 -6px 0 #3a2a10, var(--shadow);
+}
+.holi-host { width: 90px; height: auto; filter: drop-shadow(3px 3px 0 var(--ink)); }
+.holi-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.holi-game { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; padding: 20px; align-items: start; }
+.holi-game img { width: 110px; height: auto; image-rendering: pixelated; }
+.holi-game h3 { font-family: var(--pixel); font-weight: 400; font-size: 1rem; margin: 2px 0 10px; color: var(--gold); text-shadow: 3px 3px 0 var(--ink); }
+.holi-game p { margin: 0 0 10px; color: var(--muted); }
+.holi-game ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--muted); font-size: .97rem; }
+.holi-game li::before { content: "▶ "; font-size: .8em; color: var(--gold); }
+.holi-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.holi-fact { padding: 14px 16px; background: #0b0724; border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px var(--block-2), 4px 4px 0 var(--ink); }
+.holi-fact strong { display: block; font-family: var(--pixel); font-weight: 400; font-size: .9rem; color: var(--gold); text-shadow: 2px 2px 0 #6b3d00; margin-bottom: 8px; }
+.holi-fact > span { color: var(--muted); font-size: .95rem; line-height: 1.35; }
+
+/* ── destaque do online (BETA, servidor em Sao Paulo) ── */
+.online-beta { padding: 22px 24px; margin-bottom: 16px; box-shadow: inset 0 0 0 2px var(--gold), var(--shadow); }
+.online-beta-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.online-beta h3 { font-family: var(--crt); font-weight: 400; font-size: 1.85rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+.online-beta p { margin: 0 0 10px; color: var(--muted); }
+.online-beta b { color: var(--cyan); font-weight: 700; }
+.online-beta ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; color: var(--muted); }
+.online-beta li::before { content: "▶ "; font-size: .8em; color: var(--gold); }
+
+@media (max-width: 1020px) {
+  .holi-head { grid-template-columns: 110px minmax(0, 1fr); }
+  .holi-icon { width: 110px; }
+  .holi-logo { display: none; }
+  .holi-stage { grid-template-columns: minmax(0, 1fr); }
+  .holi-host { display: none; }
+  .holi-facts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .holi-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .holi-icon { width: 96px; }
+  .holi-stage { padding: 14px; }
+  .holi-games { grid-template-columns: 1fr; }
+  .holi-game { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .holi-game img { width: 92px; }
+  .holi-facts { grid-template-columns: 1fr; }
+  .online-beta ul { grid-template-columns: 1fr; }
+  .steam-btn { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .launch-tag { animation: none; } .steam-btn:hover { transform: none; } }
+.feature p a, .faq a { color: var(--cyan); }
