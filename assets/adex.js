@@ -47,7 +47,8 @@
   };
   function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
 
-  var LADO_MAXIMO = 1024;        // SpriteFactory.LadoMaximoDaFoto: o app nao usa mais que isso
+  var LADO_DA_FOTO = 1024;       // SpriteFactory.LadoMaximoDaFoto: a foto o app nao usa maior que isso
+  var LADO_DO_RECORTE = 768;     // ImagemDoAnima.LadoDoRecorte: o recorte o app grava com no maximo isso
   var PISO_FUNDO_ALPHA = 0.05;   // gerar-adex.py: >= 5% de pixels com alfa 0 = ja recortado
   var MAXIMO = 60;
   var IDENTIDADE_PADRAO = "Playdex-upload";
@@ -75,24 +76,27 @@
       img.src = url;
     });
   }
+  function reduzir(fonte, w0, h0, lado) {
+    var k = Math.min(1, lado / Math.max(w0, h0));
+    var c = tela(Math.max(1, Math.round(w0 * k)), Math.max(1, Math.round(h0 * k))), g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.drawImage(fonte, 0, 0, c.width, c.height);
+    return c;
+  }
   function tela(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
 
   function preparar(arquivo) {
     return decodificar(arquivo).then(function (fonte) {
       var w0 = fonte.width, h0 = fonte.height;
-      var k = Math.min(1, LADO_MAXIMO / Math.max(w0, h0));
-      var w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
-      var c = tela(w, h), g = c.getContext("2d");
-      g.imageSmoothingQuality = "high";
-      g.drawImage(fonte, 0, 0, w, h);
-      if (fonte.close) fonte.close();
-
       var recortada = false;
       if (/png|webp/i.test(arquivo.type) || /\.(png|webp)$/i.test(arquivo.name)) {
-        var px = g.getImageData(0, 0, w, h).data, zero = 0;
+        var m = reduzir(fonte, w0, h0, 256), px = m.getContext("2d").getImageData(0, 0, m.width, m.height).data, zero = 0;
         for (var i = 3; i < px.length; i += 4) if (px[i] === 0) zero++;
-        recortada = zero / (w * h) >= PISO_FUNDO_ALPHA;
+        recortada = zero / (m.width * m.height) >= PISO_FUNDO_ALPHA;
       }
+      // recortada: recorte + retrato no MESMO tamanho, no lado do recorte; foto comum: no lado da foto
+      var c = reduzir(fonte, w0, h0, recortada ? LADO_DO_RECORTE : LADO_DA_FOTO);
+      if (fonte.close) fonte.close();
       return { canvas: c, recortada: recortada };
     });
   }
