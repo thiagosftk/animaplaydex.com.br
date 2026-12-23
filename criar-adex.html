@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar .adex — Anima PlayDEX</title>
+  <meta name="description" content="Transforme suas fotos num pacote .adex para importar na Minha Dex do Anima PlayDEX. Tudo no seu navegador: as fotos não saem do aparelho.">
+  <meta name="theme-color" content="#120c2e">
+  <link rel="icon" type="image/png" href="./assets/favicon.png?v=5d5f65187c">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=86df9af36a">
+  <link rel="alternate" hreflang="en" href="./create-adex.html">
+  <link rel="stylesheet" href="./assets/site.css?v=e2558ae9aa">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Anima PlayDEX — página inicial">
+        <img src="./assets/logo.webp?v=517401739e" width="42" height="42" alt="">
+        <strong>Anima PlayDEX</strong>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navegação">
+        <a href="./index.html">Início</a>
+        <a href="criar-adex.html" aria-current="page">Criar .adex</a>
+        <a href="suporte.html">Suporte</a>
+        <a href="politica-privacidade.html">Privacidade</a>
+        <a href="termos-de-uso.html">Termos</a>
+      </nav>
+      <a class="lang" href="./create-adex.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir o menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-hero">
+      <span class="kicker">Ferramenta</span>
+      <h1>Suas fotos viram um pacote .adex.</h1>
+      <p>Escolha as imagens, dê um apelido para cada uma e baixe o arquivo para importar na Minha Dex. Tudo acontece no seu navegador: as fotos não são enviadas para nenhum servidor.</p>
+    </section>
+
+    <section class="card adex">
+      <h2>1. Identidade do pacote</h2>
+      <div class="adex-form">
+        <label>Identidade
+          <input type="text" id="adex-identidade" maxlength="40" value="Playdex-upload" autocomplete="off">
+          <small>Aparece como identidade de cada Anima na Dex — ajuda a achar o lote depois.</small>
+        </label>
+        <label>Info (opcional)
+          <input type="text" id="adex-info" maxlength="120" placeholder="Ex.: Viagem de férias 2026" autocomplete="off">
+        </label>
+      </div>
+
+      <h2>2. Fotos</h2>
+      <label class="adex-zona" id="adex-zona">
+        <input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>
+        <strong>Escolher fotos</strong>
+        <span>ou arraste as imagens para cá · JPG, PNG ou WEBP · até 60</span>
+        <small>PNG com fundo transparente entra já recortado. Foto comum: o app oferece o recorte (e o Rig Animado) ao importar.</small>
+      </label>
+      <ul class="adex-lista" id="adex-lista" aria-live="polite"></ul>
+      <div class="adex-acoes">
+        <button type="button" class="btn primary" id="adex-gerar" disabled>Baixar .adex</button>
+        <p class="adex-aviso" id="adex-aviso" role="status"></p>
+      </div>
+
+      <h2 style="margin-top:28px">3. Importe no app</h2>
+      <ol class="adex-passos">
+        <li>Abra o Anima PlayDEX e vá em <b>Minha Dex</b> › <b>Importar</b>.</li>
+        <li>Escolha o arquivo <b>.adex</b> que você baixou.</li>
+        <li>Nas fotos sem recorte, o app pergunta se quer recortar o fundo e animar com o Auto Rig.</li>
+        <li>Os Animas entram como <b>Comum</b> e sobem de raridade jogando, como todos os outros.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong class="marca-jogo">Anima PlayDEX</strong>
+        <div class="studio">
+          <img src="./assets/animalabs-logo.webp?v=c9fb91848e" width="720" height="331" loading="lazy" decoding="async" alt="Anima Labs Games">
+          <p>Um jogo da <b>Anima Labs Games</b>.<br>© 2026 AnimaLabs. Todos os direitos reservados.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="criar-adex.html">Criar .adex</a>
+        <a href="suporte.html">Suporte</a>
+        <a href="politica-privacidade.html">Política de Privacidade</a>
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="create-adex.html">English</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./assets/adex.js?v=a8c6b381b6" defer></script>
+  <script src="./assets/site.js?v=ef2aaf53ce" defer></script>
+</body>
+</html>

@@ -630,3 +630,42 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) { .launch-tag { animation: none; } .steam-btn:hover { transform: none; } }
 .feature p a, .faq a { color: var(--cyan); }
+
+/* ── CRIAR .ADEX (criar-adex.html / create-adex.html): tudo no navegador ── */
+.adex { padding: 28px 32px 32px; max-width: 900px; }
+.adex h2 { font-family: var(--display); font-weight: 400; font-size: 1.4rem; margin: 0 0 10px; color: var(--gold); }
+.adex-form { display: grid; gap: 14px; margin-bottom: 22px; }
+.adex-form label, .adex-campos label { display: grid; gap: 6px; font-weight: 900; color: var(--text); }
+.adex-form small { color: var(--soft); font-weight: 700; }
+.adex input[type=text] {
+  font: inherit; font-weight: 700; color: var(--text); background: #0c0726; min-height: 46px; padding: 0 12px;
+  border: 2px solid var(--line-strong); border-radius: 0; width: 100%; box-sizing: border-box;
+}
+.adex input[type=text]:focus { border-color: var(--gold); outline: none; }
+.adex-zona {
+  display: grid; place-items: center; gap: 10px; text-align: center; padding: 28px 16px; cursor: pointer;
+  border: 3px dashed var(--line-strong); background: var(--surface); color: var(--muted);
+}
+.adex-zona.sobre { border-color: var(--gold); background: var(--surface-2); }
+.adex-zona strong { color: var(--text); font-size: 1.08rem; }
+.adex-lista { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 12px; }
+.adex-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 12px; }
+.adex-mini { width: 84px; height: 84px; display: grid; place-items: center; background: #0c0726; overflow: hidden; }
+.adex-mini.xadrez { background: repeating-conic-gradient(#3a2f6e 0 25%, #241a55 0 50%) 0 0 / 16px 16px; }
+.adex-mini img { max-width: 100%; max-height: 100%; display: block; }
+.adex-campos { display: grid; gap: 8px; min-width: 0; }
+.adex-selo { justify-self: start; }
+.adex-selo.ok { color: var(--green); }
+.adex-tirar { min-height: 44px; padding: 0 14px; }
+.adex-vazio { color: var(--soft); margin: 0; }
+.adex-acoes { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.adex .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.adex-aviso { margin: 0; font-weight: 800; color: var(--green); }
+.adex-aviso.erro { color: var(--pink); }
+.adex-passos { margin: 26px 0 0; padding-left: 22px; color: var(--muted); display: grid; gap: 6px; }
+@media (max-width: 560px) {
+  .adex { padding: 20px 16px 24px; }
+  .adex-item { grid-template-columns: 64px 1fr; }
+  .adex-mini { width: 64px; height: 64px; }
+  .adex-tirar { grid-column: 1 / -1; }
+}
