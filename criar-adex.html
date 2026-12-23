@@ -9,67 +9,122 @@
   <link rel="icon" type="image/png" href="./assets/favicon.png?v=5d5f65187c">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=86df9af36a">
   <link rel="alternate" hreflang="en" href="./create-adex.html">
-  <link rel="stylesheet" href="./assets/site.css?v=e2558ae9aa">
+  <link rel="stylesheet" href="./assets/site.css?v=cd1f35a2c2">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir o menu"><span class="barras" aria-hidden="true"></span></button>
       <a class="brand" href="./index.html" aria-label="Anima PlayDEX — página inicial">
         <img src="./assets/logo.webp?v=517401739e" width="42" height="42" alt="">
         <strong>Anima PlayDEX</strong>
       </a>
-      <nav class="nav" id="nav" aria-label="Navegação">
-        <a href="./index.html">Início</a>
-        <a href="criar-adex.html" aria-current="page">Criar .adex</a>
-        <a href="suporte.html">Suporte</a>
-        <a href="politica-privacidade.html">Privacidade</a>
-        <a href="termos-de-uso.html">Termos</a>
+      <nav class="nav" aria-label="Navegação">
+        <a href="./index.html#big-games">Big Games</a>
+        <a href="./index.html#holi-games">Holi Games</a>
+        <a href="./index.html#minigames">Minigames</a>
+        <a href="./index.html#criar">Criar</a>
+        <a href="./index.html#juntos">Jogar junto</a>
+        <a href="./index.html#perguntas">Perguntas</a>
+        <a class="nav-ferramenta" href="./criar-adex.html" aria-current="page">Criar .adex</a>
       </nav>
       <a class="lang" href="./create-adex.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir o menu">☰</button>
     </div>
   </header>
+  <dialog class="gaveta" id="menu" aria-label="Menu">
+    <div class="gaveta-topo"><strong>Menu</strong><button class="gaveta-fechar" type="button" aria-label="Fechar o menu">✕</button></div>
+    <nav aria-label="Menu">
+      <h2>Ferramentas</h2>
+      <a class="gaveta-ferramenta" href="./criar-adex.html" aria-current="page"><img src="./assets/icones/dex.webp?v=86547421a6" width="44" height="44" alt=""><span><b>Criar .adex</b><small>Suas fotos viram Animas para importar no app</small></span></a>
+      <h2>Jogos</h2>
+      <ul>
+        <li><a href="./index.html#big-games">Big Games</a></li>
+        <li><a href="./index.html#holi-games">Holi Games</a></li>
+        <li><a href="./index.html#minigames">Minigames</a></li>
+        <li><a href="./index.html#juntos">Jogar junto</a></li>
+      </ul>
+      <h2>Seus Animas</h2>
+      <ul>
+        <li><a href="./index.html#como">Como funciona</a></li>
+        <li><a href="./index.html#criar">Criar personagens</a></li>
+        <li><a href="./index.html#mais">Além dos jogos</a></li>
+      </ul>
+      <h2>Conheça o app</h2>
+      <ul>
+        <li><a href="./index.html#video">Trailer e vídeos</a></li>
+        <li><a href="./index.html#galeria">Galeria</a></li>
+        <li><a href="./index.html#plataformas">Plataformas</a></li>
+        <li><a href="./index.html#acessibilidade">Acessibilidade</a></li>
+        <li><a href="https://store.steampowered.com/app/5190360/Anima_PlayDEX" target="_blank" rel="noopener">Página na Steam</a></li>
+        <li><a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">Canal no YouTube</a></li>
+      </ul>
+      <h2>Ajuda</h2>
+      <ul>
+        <li><a href="./index.html#perguntas">Perguntas frequentes</a></li>
+        <li><a href="./suporte.html">Suporte</a></li>
+        <li><a href="./politica-privacidade.html">Política de Privacidade</a></li>
+        <li><a href="./termos-de-uso.html">Termos de Uso</a></li>
+      </ul>
+    </nav>
+  </dialog>
 
-  <main class="wrap">
+  <main class="wrap largo">
     <section class="page-hero">
       <span class="kicker">Ferramenta</span>
       <h1>Suas fotos viram um pacote .adex.</h1>
       <p>Escolha as imagens, dê um apelido para cada uma e baixe o arquivo para importar na Minha Dex. Tudo acontece no seu navegador: as fotos não são enviadas para nenhum servidor.</p>
     </section>
 
-    <section class="card adex">
-      <h2>1. Identidade do pacote</h2>
-      <div class="adex-form">
-        <label>Identidade
-          <input type="text" id="adex-identidade" maxlength="40" value="Playdex-upload" autocomplete="off">
-          <small>Aparece como identidade de cada Anima na Dex — ajuda a achar o lote depois.</small>
-        </label>
-        <label>Info (opcional)
-          <input type="text" id="adex-info" maxlength="120" placeholder="Ex.: Viagem de férias 2026" autocomplete="off">
-        </label>
-      </div>
+    <div class="adex">
+      <section class="card adex-dados">
+        <h2>1. Dados do pacote</h2>
+        <div class="adex-form">
+          <label>Identidade
+            <input type="text" id="adex-identidade" maxlength="40" value="Playdex-upload" autocomplete="off">
+            <small>Aparece na ficha de cada Anima. Ajuda a achar o lote depois.</small>
+          </label>
+          <label>Info (opcional)
+            <input type="text" id="adex-info" maxlength="120" placeholder="Ex.: Viagem de férias 2026" autocomplete="off">
+          </label>
+        </div>
+      </section>
 
-      <h2>2. Fotos</h2>
-      <label class="adex-zona" id="adex-zona">
-        <input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>
-        <strong>Escolher fotos</strong>
-        <span>ou arraste as imagens para cá · JPG, PNG ou WEBP · até 60</span>
-        <small>PNG com fundo transparente entra já recortado. Foto comum: o app oferece o recorte (e o Rig Animado) ao importar.</small>
-      </label>
-      <ul class="adex-lista" id="adex-lista" aria-live="polite"></ul>
-      <div class="adex-acoes">
-        <button type="button" class="btn primary" id="adex-gerar" disabled>Baixar .adex</button>
-        <p class="adex-aviso" id="adex-aviso" role="status"></p>
-      </div>
+      <section class="card adex-area" id="adex-area">
+        <h2>2. Fotos</h2>
+        <div class="adex-entrada">
+          <label class="adex-zona">
+            <input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>
+            <span class="btn primary">Escolher fotos</span>
+            <span>ou arraste as imagens para cá</span>
+            <small>JPG, PNG ou WEBP · até 60 por pacote</small>
+          </label>
+          <div class="adex-legenda">
+            <div class="adex-direcao" aria-hidden="true">
+              <img src="./assets/icones/virado-direita.webp?v=ce59c0cf29" width="177" height="192" alt="">
+              <svg viewBox="0 0 92 22" fill="currentColor"><path d="M4 8h60V2l24 9-24 9v-6H4z"/></svg>
+            </div>
+            <div><b>Os personagens devem estar voltados para a direita</b><p>É para lá que cada Anima anda e joga. Se a imagem estiver virada para a esquerda, marque <b>Inverter a posição</b> nela.</p></div>
+          </div>
+        </div>
+        <p class="adex-nota">PNG com fundo transparente entra já recortado. Foto comum: o app oferece o recorte, e o Auto Rig para animar, ao importar.</p>
+        <ul class="adex-lista" id="adex-lista"></ul>
+      </section>
 
-      <h2 style="margin-top:28px">3. Importe no app</h2>
-      <ol class="adex-passos">
-        <li>Abra o Anima PlayDEX e vá em <b>Minha Dex</b> › <b>Importar</b>.</li>
-        <li>Escolha o arquivo <b>.adex</b> que você baixou.</li>
-        <li>Nas fotos sem recorte, o app pergunta se quer recortar o fundo e animar com o Auto Rig.</li>
-        <li>Os Animas entram como <b>Comum</b> e sobem de raridade jogando, como todos os outros.</li>
-      </ol>
-    </section>
+      <section class="card adex-passos">
+        <h2>3. Importe no app</h2>
+        <ol>
+          <li>Abra o Anima PlayDEX e vá em <b>Minha Dex</b> › <b>Importar</b>.</li>
+          <li>Escolha o arquivo <b>.adex</b> que você baixou.</li>
+          <li>Nas fotos sem recorte, o app pergunta se você quer recortar o fundo.</li>
+          <li>Os Animas entram como <b>Comum</b> e sobem de raridade jogando.</li>
+        </ol>
+      </section>
+    </div>
+    <div class="adex-barra">
+      <span class="adex-conta" id="adex-conta"></span>
+      <p class="adex-aviso" id="adex-aviso" role="status"></p>
+      <button type="button" class="btn primary" id="adex-gerar" disabled>Baixar .adex</button>
+    </div>
   </main>
 
   <footer class="footer">
@@ -90,7 +145,7 @@
       </nav>
     </div>
   </footer>
-  <script src="./assets/adex.js?v=bfb971dd4f" defer></script>
-  <script src="./assets/site.js?v=ef2aaf53ce" defer></script>
+  <script src="./assets/adex.js?v=9e9f35cf5f" defer></script>
+  <script src="./assets/site.js?v=6e79b02d13" defer></script>
 </body>
 </html>

@@ -9,67 +9,122 @@
   <link rel="icon" type="image/png" href="./assets/favicon.png?v=5d5f65187c">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=86df9af36a">
   <link rel="alternate" hreflang="pt-BR" href="./criar-adex.html">
-  <link rel="stylesheet" href="./assets/site.css?v=e2558ae9aa">
+  <link rel="stylesheet" href="./assets/site.css?v=cd1f35a2c2">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open the menu"><span class="barras" aria-hidden="true"></span></button>
       <a class="brand" href="./en/index.html" aria-label="Anima PlayDEX — home page">
         <img src="./assets/logo.webp?v=517401739e" width="42" height="42" alt="">
         <strong>Anima PlayDEX</strong>
       </a>
-      <nav class="nav" id="nav" aria-label="Navigation">
-        <a href="./en/index.html">Home</a>
-        <a href="create-adex.html" aria-current="page">Create .adex</a>
-        <a href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy</a>
-        <a href="terms-of-use.html">Terms</a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="./en/index.html#big-games">Big Games</a>
+        <a href="./en/index.html#holi-games">Holi Games</a>
+        <a href="./en/index.html#minigames">Minigames</a>
+        <a href="./en/index.html#create">Create</a>
+        <a href="./en/index.html#together">Play together</a>
+        <a href="./en/index.html#faq">FAQ</a>
+        <a class="nav-ferramenta" href="./create-adex.html" aria-current="page">Create .adex</a>
       </nav>
       <a class="lang" href="./criar-adex.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
-      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open the menu">☰</button>
     </div>
   </header>
+  <dialog class="gaveta" id="menu" aria-label="Menu">
+    <div class="gaveta-topo"><strong>Menu</strong><button class="gaveta-fechar" type="button" aria-label="Close the menu">✕</button></div>
+    <nav aria-label="Menu">
+      <h2>Tools</h2>
+      <a class="gaveta-ferramenta" href="./create-adex.html" aria-current="page"><img src="./assets/icones/dex.webp?v=86547421a6" width="44" height="44" alt=""><span><b>Create .adex</b><small>Turn your photos into Animas to import in the app</small></span></a>
+      <h2>Games</h2>
+      <ul>
+        <li><a href="./en/index.html#big-games">Big Games</a></li>
+        <li><a href="./en/index.html#holi-games">Holi Games</a></li>
+        <li><a href="./en/index.html#minigames">Minigames</a></li>
+        <li><a href="./en/index.html#together">Play together</a></li>
+      </ul>
+      <h2>Your Animas</h2>
+      <ul>
+        <li><a href="./en/index.html#how">How it works</a></li>
+        <li><a href="./en/index.html#create">Create characters</a></li>
+        <li><a href="./en/index.html#more">Beyond the games</a></li>
+      </ul>
+      <h2>About the app</h2>
+      <ul>
+        <li><a href="./en/index.html#video">Trailer and videos</a></li>
+        <li><a href="./en/index.html#gallery">Gallery</a></li>
+        <li><a href="./en/index.html#platforms">Platforms</a></li>
+        <li><a href="./en/index.html#accessibility">Accessibility</a></li>
+        <li><a href="https://store.steampowered.com/app/5190360/Anima_PlayDEX" target="_blank" rel="noopener">Steam page</a></li>
+        <li><a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">YouTube channel</a></li>
+      </ul>
+      <h2>Help</h2>
+      <ul>
+        <li><a href="./en/index.html#faq">FAQ</a></li>
+        <li><a href="./support.html">Support</a></li>
+        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="./terms-of-use.html">Terms of Use</a></li>
+      </ul>
+    </nav>
+  </dialog>
 
-  <main class="wrap">
+  <main class="wrap largo">
     <section class="page-hero">
       <span class="kicker">Tool</span>
       <h1>Your photos become an .adex package.</h1>
       <p>Pick your images, give each one a nickname and download the file to import into My Dex. Everything happens in your browser: your photos are not sent to any server.</p>
     </section>
 
-    <section class="card adex">
-      <h2>1. Package identity</h2>
-      <div class="adex-form">
-        <label>Identity
-          <input type="text" id="adex-identidade" maxlength="40" value="Playdex-upload" autocomplete="off">
-          <small>Shown as the identity of each Anima in the Dex — helps you find the batch later.</small>
-        </label>
-        <label>Info (optional)
-          <input type="text" id="adex-info" maxlength="120" placeholder="E.g.: Summer trip 2026" autocomplete="off">
-        </label>
-      </div>
+    <div class="adex">
+      <section class="card adex-dados">
+        <h2>1. Package details</h2>
+        <div class="adex-form">
+          <label>Identity
+            <input type="text" id="adex-identidade" maxlength="40" value="Playdex-upload" autocomplete="off">
+            <small>Shown on each Anima’s card. Helps you find the batch later.</small>
+          </label>
+          <label>Info (optional)
+            <input type="text" id="adex-info" maxlength="120" placeholder="E.g.: Summer trip 2026" autocomplete="off">
+          </label>
+        </div>
+      </section>
 
-      <h2>2. Photos</h2>
-      <label class="adex-zona" id="adex-zona">
-        <input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>
-        <strong>Choose photos</strong>
-        <span>or drag images here · JPG, PNG or WEBP · up to 60</span>
-        <small>A PNG with a transparent background goes in already cut out. Regular photo: the app offers the cutout (and the Animated Rig) when importing.</small>
-      </label>
-      <ul class="adex-lista" id="adex-lista" aria-live="polite"></ul>
-      <div class="adex-acoes">
-        <button type="button" class="btn primary" id="adex-gerar" disabled>Download .adex</button>
-        <p class="adex-aviso" id="adex-aviso" role="status"></p>
-      </div>
+      <section class="card adex-area" id="adex-area">
+        <h2>2. Photos</h2>
+        <div class="adex-entrada">
+          <label class="adex-zona">
+            <input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>
+            <span class="btn primary">Choose photos</span>
+            <span>or drag the images here</span>
+            <small>JPG, PNG or WEBP · up to 60 per package</small>
+          </label>
+          <div class="adex-legenda">
+            <div class="adex-direcao" aria-hidden="true">
+              <img src="./assets/icones/virado-direita.webp?v=ce59c0cf29" width="177" height="192" alt="">
+              <svg viewBox="0 0 92 22" fill="currentColor"><path d="M4 8h60V2l24 9-24 9v-6H4z"/></svg>
+            </div>
+            <div><b>Characters should be facing right</b><p>That is the way every Anima walks and plays. If an image faces left, check <b>Flip the position</b> on it.</p></div>
+          </div>
+        </div>
+        <p class="adex-nota">A PNG with a transparent background goes in already cut out. Regular photo: the app offers the cutout, and Auto Rig to animate it, when importing.</p>
+        <ul class="adex-lista" id="adex-lista"></ul>
+      </section>
 
-      <h2 style="margin-top:28px">3. Import in the app</h2>
-      <ol class="adex-passos">
-        <li>Open Anima PlayDEX and go to <b>My Dex</b> › <b>Import</b>.</li>
-        <li>Choose the <b>.adex</b> file you downloaded.</li>
-        <li>For photos without a cutout, the app asks whether to cut out the background and animate with Auto Rig.</li>
-        <li>Animas arrive as <b>Common</b> and rise in rarity by playing, like all the others.</li>
-      </ol>
-    </section>
+      <section class="card adex-passos">
+        <h2>3. Import in the app</h2>
+        <ol>
+          <li>Open Anima PlayDEX and go to <b>My Dex</b> › <b>Import</b>.</li>
+          <li>Choose the <b>.adex</b> file you downloaded.</li>
+          <li>For photos without a cutout, the app asks whether you want to cut out the background.</li>
+          <li>Animas arrive as <b>Common</b> and rise in rarity by playing.</li>
+        </ol>
+      </section>
+    </div>
+    <div class="adex-barra">
+      <span class="adex-conta" id="adex-conta"></span>
+      <p class="adex-aviso" id="adex-aviso" role="status"></p>
+      <button type="button" class="btn primary" id="adex-gerar" disabled>Download .adex</button>
+    </div>
   </main>
 
   <footer class="footer">
@@ -90,7 +145,7 @@
       </nav>
     </div>
   </footer>
-  <script src="./assets/adex.js?v=bfb971dd4f" defer></script>
-  <script src="./assets/site.js?v=ef2aaf53ce" defer></script>
+  <script src="./assets/adex.js?v=9e9f35cf5f" defer></script>
+  <script src="./assets/site.js?v=6e79b02d13" defer></script>
 </body>
 </html>

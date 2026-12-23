@@ -1,16 +1,15 @@
-// Anima PlayDEX — site: o menu do celular, o video (so carrega o YouTube no clique) e a estante dos Big Games (escolher um
+// Anima PlayDEX — site: o menu, o video (so carrega o YouTube no clique) e a estante dos Big Games (escolher um
 // cartucho troca a arte da TV e o painel). Sem biblioteca nem chamada a outro dominio.
 (function () {
-  // menu do celular
+  // o menu (gaveta a esquerda): um <dialog>, entao o foco preso, o ESC e a volta do foco ao botao sao do navegador
   var menuBtn = document.querySelector('.menu-btn');
-  var nav = document.getElementById('nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
-      var aberto = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  var gaveta = document.getElementById('menu');
+  if (menuBtn && gaveta && gaveta.showModal) {
+    menuBtn.addEventListener('click', function () { gaveta.showModal(); document.documentElement.classList.add('menu-aberto'); });
+    gaveta.addEventListener('close', function () { document.documentElement.classList.remove('menu-aberto'); });
+    gaveta.addEventListener('click', function (e) {
+      // o fundo escuro (clique no proprio dialog, fora do conteudo), o X e qualquer link fecham
+      if (e.target === gaveta || e.target.closest('a, .gaveta-fechar')) gaveta.close();
     });
   }
 

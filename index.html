@@ -21,29 +21,64 @@
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./assets/site.css?v=e2558ae9aa">
+  <link rel="stylesheet" href="./assets/site.css?v=cd1f35a2c2">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#inicio" aria-label="Anima PlayDEX — início">
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir o menu"><span class="barras" aria-hidden="true"></span></button>
+      <a class="brand" href="#inicio" aria-label="Anima PlayDEX — página inicial">
         <img src="./assets/logo.webp?v=517401739e" width="42" height="42" alt="">
         <strong>Anima PlayDEX</strong>
       </a>
-      <nav class="nav" id="nav" aria-label="Navegação principal">
+      <nav class="nav" aria-label="Navegação">
         <a href="#big-games">Big Games</a>
         <a href="#holi-games">Holi Games</a>
         <a href="#minigames">Minigames</a>
         <a href="#criar">Criar</a>
         <a href="#juntos">Jogar junto</a>
-        <a href="#plataformas">Plataformas</a>
         <a href="#perguntas">Perguntas</a>
-        <a href="suporte.html">Suporte</a>
+        <a class="nav-ferramenta" href="./criar-adex.html">Criar .adex</a>
       </nav>
       <a class="lang" href="./en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir o menu">☰</button>
     </div>
   </header>
+  <dialog class="gaveta" id="menu" aria-label="Menu">
+    <div class="gaveta-topo"><strong>Menu</strong><button class="gaveta-fechar" type="button" aria-label="Fechar o menu">✕</button></div>
+    <nav aria-label="Menu">
+      <h2>Ferramentas</h2>
+      <a class="gaveta-ferramenta" href="./criar-adex.html"><img src="./assets/icones/dex.webp?v=86547421a6" width="44" height="44" alt=""><span><b>Criar .adex</b><small>Suas fotos viram Animas para importar no app</small></span></a>
+      <h2>Jogos</h2>
+      <ul>
+        <li><a href="#big-games">Big Games</a></li>
+        <li><a href="#holi-games">Holi Games</a></li>
+        <li><a href="#minigames">Minigames</a></li>
+        <li><a href="#juntos">Jogar junto</a></li>
+      </ul>
+      <h2>Seus Animas</h2>
+      <ul>
+        <li><a href="#como">Como funciona</a></li>
+        <li><a href="#criar">Criar personagens</a></li>
+        <li><a href="#mais">Além dos jogos</a></li>
+      </ul>
+      <h2>Conheça o app</h2>
+      <ul>
+        <li><a href="#video">Trailer e vídeos</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#plataformas">Plataformas</a></li>
+        <li><a href="#acessibilidade">Acessibilidade</a></li>
+        <li><a href="https://store.steampowered.com/app/5190360/Anima_PlayDEX" target="_blank" rel="noopener">Página na Steam</a></li>
+        <li><a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">Canal no YouTube</a></li>
+      </ul>
+      <h2>Ajuda</h2>
+      <ul>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+        <li><a href="./suporte.html">Suporte</a></li>
+        <li><a href="./politica-privacidade.html">Política de Privacidade</a></li>
+        <li><a href="./termos-de-uso.html">Termos de Uso</a></li>
+      </ul>
+    </nav>
+  </dialog>
 
   <main id="inicio">
     <!-- ═════════ herói ═════════ -->
@@ -526,9 +561,14 @@
           <article class="card feature">
             <div class="icon" aria-hidden="true"><img src="assets/icones/dex.webp?v=86547421a6" width="52" height="52" loading="lazy" decoding="async" alt=""></div>
             <h3>Minha Dex</h3>
-            <p>Busca, filtros, favoritos e ações em lote. Exporte e importe em .adex — e mande Animas do celular para a TV ou o computador pela rede, com um QR code. Tem fotos no computador? <a href="criar-adex.html">Crie um .adex no site</a>.</p>
+            <p>Busca, filtros, favoritos e ações em lote. Exporte e importe em .adex — e mande Animas do celular para a TV ou o computador pela rede, com um QR code.</p>
           </article>
         </div>
+        <aside class="card ferramenta">
+          <img src="./assets/icones/dex.webp?v=86547421a6" width="64" height="64" loading="lazy" decoding="async" alt="">
+          <div><h3>Criar .adex no site</h3><p>Tem fotos no computador ou no celular? Escolha várias de uma vez, dê um apelido a cada uma e baixe um pacote para importar na Minha Dex. Tudo no seu navegador.</p></div>
+          <a class="btn primary" href="criar-adex.html">Criar .adex</a>
+        </aside>
       </div>
     </section>
 
@@ -730,6 +770,6 @@
       </nav>
     </div>
   </footer>
-  <script src="./assets/site.js?v=ef2aaf53ce" defer></script>
+  <script src="./assets/site.js?v=6e79b02d13" defer></script>
 </body>
 </html>

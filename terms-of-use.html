@@ -9,25 +9,64 @@
   <link rel="icon" type="image/png" href="./assets/favicon.png?v=5d5f65187c">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=86df9af36a">
   <link rel="alternate" hreflang="pt-BR" href="./termos-de-uso.html">
-  <link rel="stylesheet" href="./assets/site.css?v=e2558ae9aa">
+  <link rel="stylesheet" href="./assets/site.css?v=cd1f35a2c2">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="./en/index.html" aria-label="Anima PlayDEX — home">
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open the menu"><span class="barras" aria-hidden="true"></span></button>
+      <a class="brand" href="./en/index.html" aria-label="Anima PlayDEX — home page">
         <img src="./assets/logo.webp?v=517401739e" width="42" height="42" alt="">
         <strong>Anima PlayDEX</strong>
       </a>
-      <nav class="nav" id="nav" aria-label="Navigation">
-        <a href="./en/index.html">Home</a>
-        <a href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy</a>
-        <a href="terms-of-use.html" aria-current="page">Terms</a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="./en/index.html#big-games">Big Games</a>
+        <a href="./en/index.html#holi-games">Holi Games</a>
+        <a href="./en/index.html#minigames">Minigames</a>
+        <a href="./en/index.html#create">Create</a>
+        <a href="./en/index.html#together">Play together</a>
+        <a href="./en/index.html#faq">FAQ</a>
+        <a class="nav-ferramenta" href="./create-adex.html">Create .adex</a>
       </nav>
       <a class="lang" href="./termos-de-uso.html" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
-      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open the menu">☰</button>
     </div>
   </header>
+  <dialog class="gaveta" id="menu" aria-label="Menu">
+    <div class="gaveta-topo"><strong>Menu</strong><button class="gaveta-fechar" type="button" aria-label="Close the menu">✕</button></div>
+    <nav aria-label="Menu">
+      <h2>Tools</h2>
+      <a class="gaveta-ferramenta" href="./create-adex.html"><img src="./assets/icones/dex.webp?v=86547421a6" width="44" height="44" alt=""><span><b>Create .adex</b><small>Turn your photos into Animas to import in the app</small></span></a>
+      <h2>Games</h2>
+      <ul>
+        <li><a href="./en/index.html#big-games">Big Games</a></li>
+        <li><a href="./en/index.html#holi-games">Holi Games</a></li>
+        <li><a href="./en/index.html#minigames">Minigames</a></li>
+        <li><a href="./en/index.html#together">Play together</a></li>
+      </ul>
+      <h2>Your Animas</h2>
+      <ul>
+        <li><a href="./en/index.html#how">How it works</a></li>
+        <li><a href="./en/index.html#create">Create characters</a></li>
+        <li><a href="./en/index.html#more">Beyond the games</a></li>
+      </ul>
+      <h2>About the app</h2>
+      <ul>
+        <li><a href="./en/index.html#video">Trailer and videos</a></li>
+        <li><a href="./en/index.html#gallery">Gallery</a></li>
+        <li><a href="./en/index.html#platforms">Platforms</a></li>
+        <li><a href="./en/index.html#accessibility">Accessibility</a></li>
+        <li><a href="https://store.steampowered.com/app/5190360/Anima_PlayDEX" target="_blank" rel="noopener">Steam page</a></li>
+        <li><a href="https://www.youtube.com/@animalabsgames" target="_blank" rel="noopener">YouTube channel</a></li>
+      </ul>
+      <h2>Help</h2>
+      <ul>
+        <li><a href="./en/index.html#faq">FAQ</a></li>
+        <li><a href="./support.html">Support</a></li>
+        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="./terms-of-use.html" aria-current="page">Terms of Use</a></li>
+      </ul>
+    </nav>
+  </dialog>
 
   <main class="wrap">
     <section class="page-hero">
@@ -119,6 +158,6 @@
       </nav>
     </div>
   </footer>
-  <script src="./assets/site.js?v=ef2aaf53ce" defer></script>
+  <script src="./assets/site.js?v=6e79b02d13" defer></script>
 </body>
 </html>

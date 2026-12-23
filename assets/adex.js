@@ -15,8 +15,10 @@
 
   var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
   var TXT = EN ? {
-    recortado: "Transparent PNG: goes in already cut out",
-    foto: "Photo: the app offers the cutout when importing",
+    recortado: "Already cut out",
+    foto: "Cutout done in the app",
+    inverter: "Flip the position",
+    conta: "{0} of {1} images",
     apelido: "Nickname",
     remover: "Remove",
     vazio: "No photos yet. Choose one or more images above.",
@@ -27,11 +29,12 @@
     limite: "Up to {0} images per package.",
     semNome: "Give every Anima a nickname.",
     semId: "Fill in the identity.",
-    baixar: "Download .adex",
     anima: "Anima"
   } : {
-    recortado: "PNG transparente: já entra recortado",
-    foto: "Foto: o app oferece o recorte ao importar",
+    recortado: "Já recortado",
+    foto: "Recorte feito no app",
+    inverter: "Inverter a posição",
+    conta: "{0} de {1} imagens",
     apelido: "Apelido",
     remover: "Remover",
     vazio: "Nenhuma foto ainda. Escolha uma ou mais imagens acima.",
@@ -42,7 +45,6 @@
     limite: "Até {0} imagens por pacote.",
     semNome: "Dê um apelido para cada Anima.",
     semId: "Preencha a identidade.",
-    baixar: "Baixar .adex",
     anima: "Anima"
   };
   function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
@@ -55,7 +57,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var entrada = $("adex-fotos"), lista = $("adex-lista"), aviso = $("adex-aviso");
-  var campoId = $("adex-identidade"), campoInfo = $("adex-info"), botao = $("adex-gerar");
+  var campoId = $("adex-identidade"), campoInfo = $("adex-info"), botao = $("adex-gerar"), conta = $("adex-conta");
   if (!entrada || !lista) return;
   var itens = [];
 
@@ -105,6 +107,12 @@
     return new Promise(function (ok) { canvas.toBlob(function (b) { ok(b); }, tipo, q); })
       .then(function (b) { return b.arrayBuffer(); }).then(function (a) { return new Uint8Array(a); });
   }
+  function inverter(canvas) {               // o Anima anda e joga virado para a DIREITA: a imagem sai espelhada no pacote
+    var c = tela(canvas.width, canvas.height), g = c.getContext("2d");
+    g.translate(c.width, 0); g.scale(-1, 1);
+    g.drawImage(canvas, 0, 0);
+    return c;
+  }
   function retratoComFundo(canvas) {        // image.jpg = o retrato COM fundo (RGB), do mesmo tamanho do recorte
     var c = tela(canvas.width, canvas.height), g = c.getContext("2d");
     g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
@@ -122,26 +130,31 @@
   /* ---------- lista ---------- */
   function desenhar() {
     lista.innerHTML = "";
-    if (!itens.length) { var p = document.createElement("p"); p.className = "adex-vazio"; p.textContent = TXT.vazio; lista.appendChild(p); }
+    if (!itens.length) { var p = document.createElement("li"); p.className = "adex-vazio"; p.textContent = TXT.vazio; lista.appendChild(p); }
     itens.forEach(function (it, i) {
-      var li = document.createElement("li"); li.className = "card adex-item";
+      var nome = function () { return it.apelido.trim() || TXT.anima + " " + (i + 1); };
+      var li = document.createElement("li"); li.className = "adex-item";
       var mini = document.createElement("div"); mini.className = "adex-mini" + (it.recortada ? " xadrez" : "");
-      var img = document.createElement("img"); img.alt = ""; img.src = it.previa; mini.appendChild(img);
-      var campos = document.createElement("div"); campos.className = "adex-campos";
-      var rot = document.createElement("label"); rot.textContent = TXT.apelido;
-      var inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 30; inp.value = it.apelido;
-      inp.placeholder = TXT.anima + " " + (i + 1);
-      inp.addEventListener("input", function () { it.apelido = inp.value; });
-      rot.appendChild(inp);
-      var selo = document.createElement("span"); selo.className = "chip adex-selo" + (it.recortada ? " ok" : "");
+      var img = document.createElement("img"); img.alt = ""; img.src = it.previa; img.className = it.inverter ? "invertida" : ""; mini.appendChild(img);
+      var selo = document.createElement("span"); selo.className = "adex-selo" + (it.recortada ? " ok" : "");
       selo.textContent = it.recortada ? TXT.recortado : TXT.foto;
-      campos.appendChild(rot); campos.appendChild(selo);
-      var tirar = document.createElement("button"); tirar.type = "button"; tirar.className = "btn ghost adex-tirar";
-      tirar.textContent = TXT.remover;
-      tirar.addEventListener("click", function () { URL.revokeObjectURL(it.previa); itens.splice(i, 1); desenhar(); });
-      li.appendChild(mini); li.appendChild(campos); li.appendChild(tirar);
+      var rot = document.createElement("label"); rot.className = "adex-apelido"; rot.appendChild(document.createTextNode(TXT.apelido));
+      var inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 30; inp.value = it.apelido; inp.autocomplete = "off";
+      inp.placeholder = TXT.anima + " " + (i + 1);
+      inp.addEventListener("input", function () { it.apelido = inp.value; inp.classList.remove("falta"); });
+      rot.appendChild(inp);
+      var vira = document.createElement("label"); vira.className = "adex-inverter";
+      var caixa = document.createElement("input"); caixa.type = "checkbox"; caixa.checked = !!it.inverter;
+      caixa.addEventListener("change", function () { it.inverter = caixa.checked; img.className = it.inverter ? "invertida" : ""; });
+      vira.appendChild(caixa); vira.appendChild(document.createTextNode(TXT.inverter));
+      var tirar = document.createElement("button"); tirar.type = "button"; tirar.className = "adex-tirar"; tirar.textContent = "✕";
+      tirar.title = TXT.remover; tirar.setAttribute("aria-label", TXT.remover + ": " + nome());
+      tirar.addEventListener("click", function () { URL.revokeObjectURL(it.previa); itens.splice(itens.indexOf(it), 1); desenhar(); });
+      var linha = document.createElement("div"); linha.className = "adex-linha"; linha.appendChild(selo); linha.appendChild(tirar);
+      li.appendChild(mini); li.appendChild(linha); li.appendChild(rot); li.appendChild(vira);
       lista.appendChild(li);
     });
+    conta.textContent = fmt(TXT.conta, itens.length, MAXIMO);
     botao.disabled = !itens.length;
   }
 
@@ -215,13 +228,18 @@
     var identidade = campoId.value.trim(), info = campoInfo.value.trim();
     if (!itens.length) return;
     if (!identidade) { avisar(TXT.semId, true); campoId.focus(); return; }
-    if (itens.some(function (it) { return !it.apelido.trim(); })) { avisar(TXT.semNome, true); return; }
+    var vazios = Array.prototype.filter.call(lista.querySelectorAll(".adex-apelido input"), function (c) { return !c.value.trim(); });
+    if (vazios.length) {
+      vazios.forEach(function (c) { c.classList.add("falta"); });
+      avisar(TXT.semNome, true); vazios[0].focus(); return;
+    }
     botao.disabled = true; avisar(TXT.gerando);
     var agora = iso(new Date()), entradas = [], pets = [];
     var fila = itens.reduce(function (p, it, i) {
       return p.then(function () {
         var pasta = "animas/anima-" + String(i + 1).padStart(3, "0");
-        return blob(it.recortada ? retratoComFundo(it.canvas) : it.canvas, "image/jpeg", 0.9).then(function (jpg) {
+        var imagem = it.inverter ? inverter(it.canvas) : it.canvas;   // o retrato e o recorte viram JUNTOS
+        return blob(it.recortada ? retratoComFundo(imagem) : imagem, "image/jpeg", 0.9).then(function (jpg) {
           entradas.push({ nome: pasta + "/image.jpg", dados: jpg });
           var pet = {
             seedID: uuid(), folder: pasta, name: identidade, nickname: it.apelido.trim(), scientificName: "",
@@ -229,7 +247,7 @@
             isFavorite: true, isPhoto: true, discoveredDate: agora, imageFilename: "image.jpg", spriteFilenames: []
           };
           if (!it.recortada) { pets.push(pet); return; }
-          return blob(it.canvas, "image/png").then(function (png) {
+          return blob(imagem, "image/png").then(function (png) {
             entradas.push({ nome: pasta + "/playground.png", dados: png });
             pet.playgroundImageFilename = "playground.png";
             pets.push(pet);
@@ -250,12 +268,12 @@
 
   if (!campoId.value) campoId.value = IDENTIDADE_PADRAO;
   entrada.addEventListener("change", function () { adicionar(entrada.files); entrada.value = ""; });
-  var zona = $("adex-zona");
-  if (zona) {
-    ["dragenter", "dragover"].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.add("sobre"); }); });
-    ["dragleave", "drop"].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.remove("sobre"); }); });
-    zona.addEventListener("drop", function (e) { adicionar(e.dataTransfer.files); });
-  }
+  // solta em qualquer lugar da area das fotos; fora dela o navegador ABRIRIA a imagem e a lista se perderia
+  var area = $("adex-area");
+  ["dragover", "drop"].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); }); });
+  area.addEventListener("dragover", function () { area.classList.add("sobre"); });
+  area.addEventListener("dragleave", function (e) { if (!area.contains(e.relatedTarget)) area.classList.remove("sobre"); });
+  area.addEventListener("drop", function (e) { area.classList.remove("sobre"); adicionar(e.dataTransfer.files); });
   botao.addEventListener("click", gerar);
   desenhar();
 })();
