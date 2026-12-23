@@ -725,7 +725,7 @@ body::after {
   position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 20px; padding: 12px 18px;
   background: #0e0926; border: 3px solid var(--ink); box-shadow: 0 -3px 0 var(--block-2);
 }
-.adex-barra .btn { margin-left: auto; }
+.adex-barra > .btn { margin-left: auto; }
 .adex-barra .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 .adex-conta { font-weight: 900; }
 .adex-aviso { margin: 0; font-weight: 800; color: var(--green); }
@@ -739,5 +739,5 @@ body::after {
   .adex-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
   .adex-item { padding: 8px; }
   .adex-barra { margin-top: 14px; padding: 10px 12px; }
-  .adex-barra .btn { flex: 1 1 100%; margin: 0; }
+  .adex-barra > .btn { flex: 1 1 100%; margin: 0; }
 }

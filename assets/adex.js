@@ -22,11 +22,12 @@
     apelido: "Nickname",
     remover: "Remove",
     vazio: "No photos yet. Choose one or more images above.",
-    lendo: "Reading images…",
-    gerando: "Building the package…",
+    lendo: "Reading images… {0} of {1}",
+    gerando: "Building the package… {0} of {1}",
+    erro: "Something went wrong while building the package. Try again with fewer images.",
     pronto: "Done! The file {0} was downloaded with {1} Anima(s).",
     erroImg: "Could not open {0}. Use JPG, PNG or WEBP (HEIC photos: export as JPG first).",
-    limite: "Up to {0} images per package.",
+    limite: "The limit is {0} images at a time; the extra ones were left out.",
     semNome: "Give every Anima a nickname.",
     semId: "Fill in the identity.",
     anima: "Anima"
@@ -38,11 +39,12 @@
     apelido: "Apelido",
     remover: "Remover",
     vazio: "Nenhuma foto ainda. Escolha uma ou mais imagens acima.",
-    lendo: "Lendo as imagens…",
-    gerando: "Montando o pacote…",
+    lendo: "Lendo as imagens… {0} de {1}",
+    gerando: "Montando o pacote… {0} de {1}",
+    erro: "Algo deu errado ao montar o pacote. Tente de novo com menos imagens.",
     pronto: "Pronto! O arquivo {0} foi baixado com {1} Anima(s).",
     erroImg: "Não deu para abrir {0}. Use JPG, PNG ou WEBP (foto HEIC: exporte como JPG antes).",
-    limite: "Até {0} imagens por pacote.",
+    limite: "O limite é de {0} imagens por vez; as que passaram ficaram de fora.",
     semNome: "Dê um apelido para cada Anima.",
     semId: "Preencha a identidade.",
     anima: "Anima"
@@ -52,14 +54,15 @@
   var LADO_DA_FOTO = 1024;       // SpriteFactory.LadoMaximoDaFoto: a foto o app nao usa maior que isso
   var LADO_DO_RECORTE = 768;     // ImagemDoAnima.LadoDoRecorte: o recorte o app grava com no maximo isso
   var PISO_FUNDO_ALPHA = 0.05;   // gerar-adex.py: >= 5% de pixels com alfa 0 = ja recortado
-  var MAXIMO = 60;
+  var MAXIMO = 151;
+  var LADO_DA_PREVIA = 360;
   var IDENTIDADE_PADRAO = "Playdex-upload";
 
   var $ = function (id) { return document.getElementById(id); };
   var entrada = $("adex-fotos"), lista = $("adex-lista"), aviso = $("adex-aviso");
   var campoId = $("adex-identidade"), campoInfo = $("adex-info"), botao = $("adex-gerar"), conta = $("adex-conta");
   if (!entrada || !lista) return;
-  var itens = [];
+  var itens = [], trabalho = Promise.resolve(), ocupado = 0;
 
   function avisar(msg, erro) { aviso.textContent = msg || ""; aviso.className = "adex-aviso" + (erro ? " erro" : ""); }
 
@@ -95,6 +98,7 @@
         var m = reduzir(fonte, w0, h0, 256), px = m.getContext("2d").getImageData(0, 0, m.width, m.height).data, zero = 0;
         for (var i = 3; i < px.length; i += 4) if (px[i] === 0) zero++;
         recortada = zero / (m.width * m.height) >= PISO_FUNDO_ALPHA;
+        soltar(m);
       }
       // recortada: recorte + retrato no MESMO tamanho, no lado do recorte; foto comum: no lado da foto
       var c = reduzir(fonte, w0, h0, recortada ? LADO_DO_RECORTE : LADO_DA_FOTO);
@@ -103,21 +107,33 @@
     });
   }
 
+  function soltar(c) { c.width = c.height = 0; }     // o Safari do iPhone so devolve a memoria do canvas assim
   function blob(canvas, tipo, q) {
-    return new Promise(function (ok) { canvas.toBlob(function (b) { ok(b); }, tipo, q); })
-      .then(function (b) { return b.arrayBuffer(); }).then(function (a) { return new Uint8Array(a); });
+    return new Promise(function (ok, falha) { canvas.toBlob(function (b) { if (b) ok(b); else falha(new Error("toBlob")); }, tipo, q); });
   }
-  function inverter(canvas) {               // o Anima anda e joga virado para a DIREITA: a imagem sai espelhada no pacote
-    var c = tela(canvas.width, canvas.height), g = c.getContext("2d");
-    g.translate(c.width, 0); g.scale(-1, 1);
-    g.drawImage(canvas, 0, 0);
-    return c;
-  }
+  function bytes(b) { return new Response(b).arrayBuffer().then(function (a) { return new Uint8Array(a); }); }
   function retratoComFundo(canvas) {        // image.jpg = o retrato COM fundo (RGB), do mesmo tamanho do recorte
     var c = tela(canvas.width, canvas.height), g = c.getContext("2d");
     g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
     g.drawImage(canvas, 0, 0);
     return c;
+  }
+  // os arquivos da imagem no pacote: { jpg, png } (png so na recortada)
+  function comprimir(canvas, recortada) {
+    if (!recortada) return blob(canvas, "image/jpeg", 0.9).then(function (jpg) { return { jpg: jpg, png: null }; });
+    var fundo = retratoComFundo(canvas);
+    return Promise.all([blob(fundo, "image/jpeg", 0.9), blob(canvas, "image/png")]).then(function (r) {
+      soltar(fundo); return { jpg: r[0], png: r[1] };
+    });
+  }
+  function invertidos(arqs) {               // o Anima anda e joga virado para a DIREITA: retrato e recorte viram JUNTOS
+    return decodificar(arqs.png || arqs.jpg).then(function (fonte) {
+      var c = tela(fonte.width, fonte.height), g = c.getContext("2d");
+      g.translate(c.width, 0); g.scale(-1, 1);
+      g.drawImage(fonte, 0, 0);
+      if (fonte.close) fonte.close();
+      return comprimir(c, !!arqs.png).then(function (r) { soltar(c); return r; });
+    });
   }
 
   function apelidoDoArquivo(nome) {
@@ -154,32 +170,39 @@
       li.appendChild(mini); li.appendChild(linha); li.appendChild(rot); li.appendChild(vira);
       lista.appendChild(li);
     });
-    conta.textContent = fmt(TXT.conta, itens.length, MAXIMO);
-    botao.disabled = !itens.length;
+    atualizarBarra();
   }
-
+  function atualizarBarra() {
+    conta.textContent = fmt(TXT.conta, itens.length, MAXIMO);
+    botao.disabled = !itens.length || ocupado > 0;
+  }
   function adicionar(arquivos) {
     arquivos = Array.prototype.slice.call(arquivos || []);
     if (!arquivos.length) return;
-    var vagas = MAXIMO - itens.length;
-    if (arquivos.length > vagas) { avisar(fmt(TXT.limite, MAXIMO), true); arquivos = arquivos.slice(0, Math.max(0, vagas)); }
-    else avisar(TXT.lendo);
-    var falhas = [];
-    var fila = arquivos.reduce(function (p, arq) {
-      return p.then(function () {
-        return preparar(arq).then(function (r) {
-          return blob(r.canvas, "image/png").then(function (png) {
-            itens.push({ canvas: r.canvas, recortada: r.recortada, apelido: apelidoDoArquivo(arq.name),
-              previa: URL.createObjectURL(new Blob([png], { type: "image/png" })) });
-          });
-        }).catch(function () { falhas.push(arq.name); });
+    ocupado++; atualizarBarra();
+    // uma leva de cada vez: a segunda escolha espera a primeira, e as vagas contam o que ja entrou
+    trabalho = trabalho.then(function () {
+      var vagas = MAXIMO - itens.length, passou = arquivos.length > vagas, falhas = [];
+      arquivos = arquivos.slice(0, Math.max(0, vagas));
+      return arquivos.reduce(function (p, arq, i) {
+        return p.then(function () {
+          avisar(fmt(TXT.lendo, i + 1, arquivos.length));
+          return preparar(arq).then(function (r) {
+            var mini = reduzir(r.canvas, r.canvas.width, r.canvas.height, LADO_DA_PREVIA);
+            return Promise.all([comprimir(r.canvas, r.recortada), blob(mini, "image/png")]).then(function (x) {
+              soltar(r.canvas); soltar(mini);
+              itens.push({ arqs: x[0], recortada: r.recortada, apelido: apelidoDoArquivo(arq.name), inverter: false, previa: URL.createObjectURL(x[1]) });
+            });
+          }).catch(function () { falhas.push(arq.name); });
+        });
+      }, Promise.resolve()).then(function () {
+        desenhar();
+        var msg = [];
+        if (falhas.length) msg.push(fmt(TXT.erroImg, falhas.join(", ")));
+        if (passou) msg.push(fmt(TXT.limite, MAXIMO));
+        avisar(msg.join(" "), true);
       });
-    }, Promise.resolve());
-    fila.then(function () {
-      desenhar();
-      if (falhas.length) avisar(fmt(TXT.erroImg, falhas.join(", ")), true);
-      else if (aviso.textContent === TXT.lendo) avisar("");
-    });
+    }).then(function () { ocupado--; atualizarBarra(); });
   }
 
   /* ---------- zip STORED ---------- */
@@ -221,50 +244,54 @@
   }
   function nomeDoArquivo(id) {
     var s = id.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
-    return (s || "playdex-upload") + ".adex";
+    return s || "playdex-upload";
   }
 
   function gerar() {
     var identidade = campoId.value.trim(), info = campoInfo.value.trim();
-    if (!itens.length) return;
+    if (!itens.length || ocupado) return;
     if (!identidade) { avisar(TXT.semId, true); campoId.focus(); return; }
     var vazios = Array.prototype.filter.call(lista.querySelectorAll(".adex-apelido input"), function (c) { return !c.value.trim(); });
     if (vazios.length) {
       vazios.forEach(function (c) { c.classList.add("falta"); });
       avisar(TXT.semNome, true); vazios[0].focus(); return;
     }
-    botao.disabled = true; avisar(TXT.gerando);
-    var agora = iso(new Date()), entradas = [], pets = [];
-    var fila = itens.reduce(function (p, it, i) {
-      return p.then(function () {
-        var pasta = "animas/anima-" + String(i + 1).padStart(3, "0");
-        var imagem = it.inverter ? inverter(it.canvas) : it.canvas;   // o retrato e o recorte viram JUNTOS
-        return blob(it.recortada ? retratoComFundo(imagem) : imagem, "image/jpeg", 0.9).then(function (jpg) {
-          entradas.push({ nome: pasta + "/image.jpg", dados: jpg });
-          var pet = {
-            seedID: uuid(), folder: pasta, name: identidade, nickname: it.apelido.trim(), scientificName: "",
-            classRarity: "COMUM", strength: 1, agility: 1, cuteness: 1, dangerLevel: 1, fact: info,
-            isFavorite: true, isPhoto: true, discoveredDate: agora, imageFilename: "image.jpg", spriteFilenames: []
-          };
-          if (!it.recortada) { pets.push(pet); return; }
-          return blob(imagem, "image/png").then(function (png) {
-            entradas.push({ nome: pasta + "/playground.png", dados: png });
-            pet.playgroundImageFilename = "playground.png";
-            pets.push(pet);
-          });
-        });
-      });
-    }, Promise.resolve());
-    fila.then(function () {
-      var manifest = { exportedAt: agora, formatVersion: 1, pets: pets };
-      entradas.unshift({ nome: "manifest.json", dados: new TextEncoder().encode(JSON.stringify(manifest, null, 2)) });
-      var nome = nomeDoArquivo(identidade), url = URL.createObjectURL(zip(entradas));
-      var a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    // uma foto da lista: mexer nela enquanto monta nao muda o pacote pela metade
+    var lote = itens.map(function (it) { return { arqs: it.arqs, apelido: it.apelido.trim(), inverter: it.inverter }; });
+    var feitos = 0, nome = nomeDoArquivo(identidade) + ".adex";
+    ocupado++; atualizarBarra();
+    trabalho = trabalho.then(function () {
+      return montar(lote, identidade, info, iso(new Date()), function () { avisar(fmt(TXT.gerando, ++feitos, lote.length)); });
+    }).then(function (pacote) {
+      var url = URL.createObjectURL(pacote), a = document.createElement("a");
+      a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-      avisar(fmt(TXT.pronto, nome, pets.length));
-    }).catch(function () { avisar("Erro", true); }).then(function () { botao.disabled = !itens.length; });
+      avisar(fmt(TXT.pronto, nome, lote.length));
+    }).catch(function () { avisar(TXT.erro, true); }).then(function () { ocupado--; atualizarBarra(); });
   }
 
+  function montar(lote, identidade, info, agora, passo) {
+    var entradas = [], pets = [];
+    return lote.reduce(function (p, it, i) {
+      return p.then(function () { return it.inverter ? invertidos(it.arqs) : it.arqs; }).then(function (arqs) {
+        return Promise.all([bytes(arqs.jpg), arqs.png ? bytes(arqs.png) : null]);
+      }).then(function (b) {
+        var pasta = "animas/anima-" + String(i + 1).padStart(3, "0");
+        var pet = {
+          seedID: uuid(), folder: pasta, name: identidade, nickname: it.apelido, scientificName: "",
+          classRarity: "COMUM", strength: 1, agility: 1, cuteness: 1, dangerLevel: 1, fact: info,
+          isFavorite: true, isPhoto: true, discoveredDate: agora, imageFilename: "image.jpg", spriteFilenames: []
+        };
+        entradas.push({ nome: pasta + "/image.jpg", dados: b[0] });
+        if (b[1]) { entradas.push({ nome: pasta + "/playground.png", dados: b[1] }); pet.playgroundImageFilename = "playground.png"; }
+        pets.push(pet); passo();
+      });
+    }, Promise.resolve()).then(function () {
+      var manifest = { exportedAt: agora, formatVersion: 1, pets: pets };
+      entradas.unshift({ nome: "manifest.json", dados: new TextEncoder().encode(JSON.stringify(manifest, null, 2)) });
+      return zip(entradas);
+    });
+  }
 
   if (!campoId.value) campoId.value = IDENTIDADE_PADRAO;
   entrada.addEventListener("change", function () { adicionar(entrada.files); entrada.value = ""; });
