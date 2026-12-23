@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/favicon.png?v=5d5f65187c">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=86df9af36a">
   <link rel="alternate" hreflang="en" href="./create-adex.html">
-  <link rel="stylesheet" href="./assets/site.css?v=3557d1f806">
+  <link rel="stylesheet" href="./assets/site.css?v=b6f9e8dffc">
 </head>
 <body>
   <header class="topbar">
@@ -92,12 +92,14 @@
       <section class="card adex-area" id="adex-area">
         <h2>2. Fotos</h2>
         <div class="adex-entrada">
-          <label class="adex-zona">
-            <input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>
-            <span class="btn primary">Escolher fotos</span>
+          <div class="adex-zona">
+            <div class="adex-botoes">
+              <label class="btn primary"><input type="file" id="adex-fotos" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple>Escolher fotos</label>
+              <label class="btn ghost"><input type="file" id="adex-sprites" class="sr-only" accept="image/png,image/jpeg,image/webp,image/heic,image/heif">Escolher foto de sprites</label>
+            </div>
             <span>ou arraste as imagens para cá</span>
             <small>JPG, PNG ou WEBP · até 151 imagens</small>
-          </label>
+          </div>
           <div class="adex-legenda">
             <div class="adex-direcao" aria-hidden="true">
               <img src="./assets/icones/virado-direita.webp?v=ce59c0cf29" width="177" height="192" alt="">
@@ -106,7 +108,7 @@
             <div><b>Os personagens devem estar voltados para a direita</b><p>É para lá que cada Anima anda e joga. Se a imagem estiver virada para a esquerda, marque <b>Inverter a posição</b> nela.</p></div>
           </div>
         </div>
-        <p class="adex-nota">PNG com fundo transparente entra já recortado. Foto comum: o app oferece o recorte, e o Auto Rig para animar, ao importar.</p>
+        <p class="adex-nota">PNG com fundo transparente entra já recortado. Foto comum: o app oferece o recorte, e o Auto Rig para animar, ao importar. Foto de sprites é uma imagem só com vários personagens: cada um vira um Anima. Use imagens suas ou que você tenha permissão para usar.</p>
         <ul class="adex-lista" id="adex-lista"></ul>
       </section>
 
@@ -125,6 +127,23 @@
       <p class="adex-aviso" id="adex-aviso" role="status"></p>
       <button type="button" class="btn primary" id="adex-gerar" disabled>Baixar .adex</button>
     </div>
+    <dialog class="adex-folha" id="adex-folha" aria-labelledby="folha-titulo">
+      <h2 id="folha-titulo">Folha de sprites</h2>
+      <p id="folha-aviso" role="status"></p>
+      <div class="folha-modos" role="group" aria-label="Como separar">
+        <label><input type="radio" name="folha-modo" id="folha-auto" checked>Automático</label>
+        <label><input type="radio" name="folha-modo" id="folha-manual">Colunas e linhas</label>
+        <span class="folha-grade" id="folha-grade" hidden>
+          <label>Colunas <input type="number" id="folha-colunas" min="1" max="60" value="4" inputmode="numeric"></label>
+          <label>Linhas <input type="number" id="folha-linhas" min="1" max="60" value="2" inputmode="numeric"></label>
+        </span>
+      </div>
+      <div class="folha-rolagem" tabindex="0"><canvas id="folha-previa"></canvas></div>
+      <div class="folha-acoes">
+        <button type="button" class="btn ghost" id="folha-cancelar">Cancelar</button>
+        <button type="button" class="btn primary" id="folha-adicionar">Adicionar</button>
+      </div>
+    </dialog>
   </main>
 
   <footer class="footer">
@@ -145,7 +164,8 @@
       </nav>
     </div>
   </footer>
-  <script src="./assets/adex.js?v=1588b46a39" defer></script>
+  <script src="./assets/sprites.js?v=b14bb61aec" defer></script>
+  <script src="./assets/adex.js?v=0f607cbbd3" defer></script>
   <script src="./assets/site.js?v=6e79b02d13" defer></script>
 </body>
 </html>

@@ -19,6 +19,13 @@
     foto: "Cutout done in the app",
     inverter: "Flip the position",
     conta: "{0} of {1} images",
+    folhaLendo: "Looking for the characters…",
+    folhaAchou: "{0} characters found. Check the boxes and add them.",
+    folhaUm: "Only {0} character found. If there are more, set the columns and rows.",
+    folhaNada: "Could not split it automatically. Tell us how many columns and rows the sheet has.",
+    folhaCabem: "{0} characters found, but only the first {1} fit within the limit of {2}.",
+    folhaAdicionar: "Add {0}",
+    folhaCortando: "Cutting out the characters… {0} of {1}",
     apelido: "Nickname",
     remover: "Remove",
     vazio: "No photos yet. Choose one or more images above.",
@@ -36,6 +43,13 @@
     foto: "Recorte feito no app",
     inverter: "Inverter a posição",
     conta: "{0} de {1} imagens",
+    folhaLendo: "Procurando os personagens…",
+    folhaAchou: "{0} personagens encontrados. Confira as marcações e adicione.",
+    folhaUm: "Só {0} personagem encontrado. Se houver mais, informe as colunas e linhas.",
+    folhaNada: "Não deu para separar sozinho. Informe quantas colunas e linhas a folha tem.",
+    folhaCabem: "{0} personagens encontrados, mas só cabem os {1} primeiros no limite de {2}.",
+    folhaAdicionar: "Adicionar {0}",
+    folhaCortando: "Recortando os personagens… {0} de {1}",
     apelido: "Apelido",
     remover: "Remover",
     vazio: "Nenhuma foto ainda. Escolha uma ou mais imagens acima.",
@@ -176,6 +190,13 @@
     conta.textContent = fmt(TXT.conta, itens.length, MAXIMO);
     botao.disabled = !itens.length || ocupado > 0;
   }
+  function guardar(canvas, recortada, apelido) {
+    var mini = reduzir(canvas, canvas.width, canvas.height, LADO_DA_PREVIA);
+    return Promise.all([comprimir(canvas, recortada), blob(mini, "image/png")]).then(function (x) {
+      soltar(canvas); soltar(mini);
+      itens.push({ arqs: x[0], recortada: recortada, apelido: apelido, inverter: false, previa: URL.createObjectURL(x[1]) });
+    });
+  }
   function adicionar(arquivos) {
     arquivos = Array.prototype.slice.call(arquivos || []);
     if (!arquivos.length) return;
@@ -188,11 +209,7 @@
         return p.then(function () {
           avisar(fmt(TXT.lendo, i + 1, arquivos.length));
           return preparar(arq).then(function (r) {
-            var mini = reduzir(r.canvas, r.canvas.width, r.canvas.height, LADO_DA_PREVIA);
-            return Promise.all([comprimir(r.canvas, r.recortada), blob(mini, "image/png")]).then(function (x) {
-              soltar(r.canvas); soltar(mini);
-              itens.push({ arqs: x[0], recortada: r.recortada, apelido: apelidoDoArquivo(arq.name), inverter: false, previa: URL.createObjectURL(x[1]) });
-            });
+            return guardar(r.canvas, r.recortada, apelidoDoArquivo(arq.name));
           }).catch(function () { falhas.push(arq.name); });
         });
       }, Promise.resolve()).then(function () {
@@ -204,6 +221,52 @@
       });
     }).then(function () { ocupado--; atualizarBarra(); });
   }
+
+  /* ---------- folha de sprites (a separacao mora no sprites.js) ---------- */
+  var janela = $("adex-folha"), folha = null, pecas = [], colunas = $("folha-colunas"), linhas = $("folha-linhas"), folhaMsg = $("folha-aviso"), folhaOk = $("folha-adicionar");
+  function modoManual() { return $("folha-manual").checked; }
+  function separar() {
+    if (!folha) return;
+    var manual = modoManual(); $("folha-grade").hidden = !manual;
+    if (manual) pecas = folha.manual(Math.min(60, Math.max(1, +colunas.value || 1)), Math.min(60, Math.max(1, +linhas.value || 1)));
+    else {
+      var r = folha.automatico(); pecas = r.pecas;
+      if (r.colunas) { colunas.value = r.colunas; linhas.value = r.linhas; }
+    }
+    folha.previa($("folha-previa"), pecas);
+    var vagas = MAXIMO - itens.length, n = Math.min(pecas.length, Math.max(0, vagas));
+    folhaMsg.textContent = !pecas.length ? TXT.folhaNada : pecas.length > vagas ? fmt(TXT.folhaCabem, pecas.length, n, MAXIMO) :
+      fmt(pecas.length === 1 ? TXT.folhaUm : TXT.folhaAchou, pecas.length);
+    folhaOk.textContent = fmt(TXT.folhaAdicionar, n); folhaOk.disabled = !n;
+  }
+  function abrirFolha(arq) {
+    if (!arq) return;
+    ocupado++; atualizarBarra(); avisar(TXT.folhaLendo);
+    // espera o aviso aparecer: a leitura da folha segura a pagina por um instante
+    decodificar(arq).then(function (img) { return new Promise(function (ok) { setTimeout(function () { ok(window.FolhaDeSprites.analisar(img)); }, 40); }); }).then(function (f) {
+      folha = f; $("folha-auto").checked = true; avisar(""); separar();
+      if (!pecas.length) { $("folha-manual").checked = true; separar(); folhaMsg.textContent = TXT.folhaNada; }
+      janela.showModal();
+    }).catch(function () { avisar(fmt(TXT.erroImg, arq.name), true); }).then(function () { ocupado--; atualizarBarra(); });
+  }
+  function adicionarFolha() {
+    var f = folha, lote = pecas.slice(0, Math.max(0, MAXIMO - itens.length)); folha = null; janela.close();
+    ocupado++; atualizarBarra();
+    trabalho = trabalho.then(function () {
+      return lote.reduce(function (p, peca, i) {
+        return p.then(function () {
+          avisar(fmt(TXT.folhaCortando, i + 1, lote.length));
+          var r = f.recortar(peca, f.temFundo ? LADO_DO_RECORTE : LADO_DA_FOTO);
+          return guardar(r.canvas, r.recortada, TXT.anima + " " + (itens.length + 1));
+        });
+      }, Promise.resolve());
+    }).then(function () { avisar(""); }, function () { avisar(TXT.erro, true); }).then(function () { f.fechar(); ocupado--; desenhar(); });
+  }
+  $("adex-sprites").addEventListener("change", function () { var a = this.files[0]; this.value = ""; abrirFolha(a); });
+  ["folha-auto", "folha-manual", "folha-colunas", "folha-linhas"].forEach(function (id) { $(id).addEventListener("change", separar); });
+  folhaOk.addEventListener("click", adicionarFolha);
+  $("folha-cancelar").addEventListener("click", function () { janela.close(); });
+  janela.addEventListener("close", function () { if (folha) { folha.fechar(); folha = null; } pecas = []; soltar($("folha-previa")); });
 
   /* ---------- zip STORED ---------- */
   var CRC = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();

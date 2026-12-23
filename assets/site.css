@@ -694,12 +694,28 @@ body::after {
 .adex-passos ol { margin: 0; padding-left: 22px; color: var(--muted); display: grid; gap: 8px; }
 .adex-entrada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .adex-zona {
-  display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 20px 16px; cursor: pointer;
+  display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 20px 16px;
   border: 3px dashed var(--line-strong); background: var(--surface); color: var(--muted);
 }
-.adex-zona .btn { margin-bottom: 12px; }
-.adex-zona:hover, .sobre .adex-zona { border-color: var(--gold); background: var(--surface-2); }
-.adex-zona:focus-within { outline: 3px dashed var(--gold); outline-offset: 4px; }
+.adex-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.adex-botoes .btn { cursor: pointer; position: relative; }
+.adex-botoes .btn.ghost { color: var(--gold); border-color: var(--gold); }
+.adex-botoes .btn:focus-within { outline: 3px dashed var(--gold); outline-offset: 4px; }
+.adex-folha { width: min(1180px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 18px; color: var(--text); background: linear-gradient(180deg, var(--block-2), var(--block)); border: 3px solid var(--ink); box-shadow: var(--shadow); }
+.adex-folha[open] { display: flex; flex-direction: column; gap: 12px; }
+.adex-folha::backdrop { background: rgba(5, 2, 26, .78); }
+.adex-folha h2 { margin: 0; font-family: var(--crt); font-weight: 400; font-size: 1.9rem; line-height: 1; text-transform: uppercase; color: var(--gold); }
+.adex-folha p { margin: 0; font-weight: 800; }
+.folha-modos, .folha-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.folha-grade[hidden] { display: none; }
+.folha-modos label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; cursor: pointer; }
+.folha-modos input[type=radio] { width: 22px; height: 22px; margin: 0; accent-color: var(--gold); }
+.folha-modos input[type=number] { width: 76px; min-height: 44px; padding: 0 8px; font: inherit; font-weight: 800; color: var(--text); background: #0c0726; border: 2px solid var(--line-strong); }
+.folha-rolagem { flex: 1 1 auto; min-height: 120px; overflow: auto; background: repeating-conic-gradient(#3a2f6e 0 25%, #241a55 0 50%) 0 0 / 24px 24px; border: 2px solid var(--ink); }
+.folha-rolagem canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.folha-acoes { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+.adex-folha .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.sobre .adex-zona { border-color: var(--gold); background: var(--surface-2); }
 .adex-legenda { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; background: #150e3c; border: 2px solid var(--cyan); }
 .adex-legenda b { color: var(--cyan); font-size: 1.08rem; }
 .adex-legenda p { margin: 4px 0 0; color: var(--muted); line-height: 1.45; }
